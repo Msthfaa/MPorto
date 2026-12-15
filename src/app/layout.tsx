@@ -1,32 +1,89 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Anton, Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import type { ReactNode } from "react";
 import "./globals.css";
+import {
+  DoodlePaperOverlay,
+  DoodleScrollSpine,
+  LanguageProvider,
+  SketchNoteProvider,
+} from "@/components/doodle";
 
-const inter = Inter({
-  variable: "--font-inter",
+const anton = Anton({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
 });
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700", "800"],
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 });
+
+const caveat = Caveat({
+  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-hand",
+  display: "swap",
+});
+
+const SITE_TITLE =
+  "Msthfaa — Musthofa Agung Distyawan | Fullstack Developer & UI/UX Designer";
+const SITE_DESCRIPTION =
+  "Portfolio of Musthofa Agung Distyawan (Msthfaa) — Fullstack Developer & UI/UX Designer crafting production web apps, industrial monitoring systems, and tactile interfaces.";
 
 export const metadata: Metadata = {
-  title: "Musthofa Agung | Portfolio",
-  description: "Musthofa Agung Distyawan - Information Technology Student Portfolio",
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Msthfaa",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Msthfaa",
+    "Musthofa Agung Distyawan",
+    "Tyo",
+    "Fullstack Developer",
+    "UI/UX Designer",
+    "Next.js",
+    "Laravel",
+    "Portfolio",
+  ],
+  authors: [{ name: "Musthofa Agung Distyawan" }],
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    type: "website",
+    locale: "en_US",
+    siteName: "Msthfaa",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased bg-zinc-950 text-zinc-50 selection:bg-zinc-800 selection:text-zinc-100`}>
-        {children}
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${anton.variable} ${plusJakartaSans.variable} ${caveat.variable}`}
+    >
+      <body className="font-sans antialiased bg-paper text-ink overflow-x-clip selection:bg-ochre/45 selection:text-ink">
+        <LanguageProvider>
+          <SketchNoteProvider>
+            <DoodlePaperOverlay />
+            <DoodleScrollSpine />
+            {children}
+          </SketchNoteProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

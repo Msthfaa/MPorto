@@ -1,32 +1,173 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #09090b; /* zinc-950 */
-  --color-foreground: #fafafa; /* zinc-50 */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-poppins: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  /* The Annotated Studio Sketchbook Palette */
+  --color-paper: #F6F1E7;
+  --color-stone: #ECE5D8;
+  --color-forest: #26382E;
+  --color-obsidian: #141714;
+  --color-ink: #181A17;
+  --color-graphite: #575B53;
+  --color-ochre: #F2B134;
+  --color-coral: #D95D39;
+
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+
+  /* Typography Families (injected via next/font/google) */
+  --font-display: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: var(--font-hand), "Comic Sans MS", cursive;
 }
 
+/* ==========================================================================
+   BASE DOCUMENT & SCROLLTRIGGER PINNING SAFETY
+   ========================================================================== */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Use overflow-x: clip (never hidden) so GSAP ScrollTrigger pinning works cleanly */
+body,
+main {
+  overflow-x: clip;
 }
 
 body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  scroll-behavior: smooth;
+/* ==========================================================================
+   ACCESSIBLE FOCUS RINGS
+   ========================================================================== */
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2.5px solid var(--color-coral);
+  outline-offset: 3px;
 }
 
-/* Base bento styling for consistent cards */
-.bento-card {
-  @apply bg-zinc-900/40 border border-zinc-800/60 rounded-3xl overflow-hidden backdrop-blur-md transition-all duration-300;
+/* ==========================================================================
+   SKETCHBOOK INK & TACTILE UTILITIES
+   ========================================================================== */
+.ink-border {
+  border: 2px solid #181A17;
 }
 
-.bento-card:hover {
-  @apply border-zinc-700/60 bg-zinc-900/60 shadow-[0_8px_30px_rgba(0,0,0,0.12)];
+.ink-shadow {
+  box-shadow: 4px 4px 0 #181A17;
+}
+
+.ink-shadow-sm {
+  box-shadow: 2.5px 2.5px 0 #181A17;
+}
+
+.sketch-tape {
+  pointer-events: none;
+  user-select: none;
+  background-color: rgba(229, 211, 179, 0.88);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(24, 26, 23, 0.04) 0px,
+    rgba(24, 26, 23, 0.04) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  border: 1px solid rgba(24, 26, 23, 0.28);
+  box-shadow: 0 2px 4px rgba(24, 26, 23, 0.08);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   BILINGUAL EN / ID SMOOTH SWITCHING & VIEW TRANSITIONS
+   ========================================================================== */
+.lang-swap-shell {
+  transition:
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.lang-swap-shell[data-switching="true"],
+.lang-swap-shell.is-switching {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+@keyframes msthfaa-vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes msthfaa-vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: msthfaa-vt-fade-out 130ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: msthfaa-vt-fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .lang-swap-shell {
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .lang-swap-shell[data-switching="true"],
+  .lang-swap-shell.is-switching {
+    opacity: 1;
+    transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
