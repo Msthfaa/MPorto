@@ -64,7 +64,7 @@ export function DoodleArrow({
   flip = false,
   rotation = 0,
   variant = "curved",
-  tickColor = "#D95D39",
+  tickColor = "#2563EB",
   style,
 }: DoodleArrowProps) {
   const transforms: string[] = [];
@@ -340,18 +340,20 @@ export function DoodleSpiral({
 export interface DoodleTapeProps {
   className?: string;
   rotation?: number;
-  variant?: "kraft" | "ochre" | "stone";
+  variant?: "kraft" | "ochre" | "stone" | "cobalt" | "amber";
   style?: CSSProperties;
 }
 
 const TAPE_PALETTE: Record<NonNullable<DoodleTapeProps["variant"]>, string> = {
-  kraft: "#E5D3B3",
-  ochre: "#F4C96B",
-  stone: "#ECE5D8",
+  kraft: "#E8E3D9",
+  ochre: "#FDE68A",
+  stone: "#F1EFEA",
+  cobalt: "#DBEAFE",
+  amber: "#FDE68A",
 };
 
 /**
- * Kraft masking tape strip SVG with torn ends for pinning studio artifacts.
+ * Masking tape strip SVG with torn ends for pinning crisp studio artifacts.
  */
 export function DoodleTape({
   className = "",
@@ -376,15 +378,15 @@ export function DoodleTape({
       <path
         d="M4 3L83 2L81 7L85 11L82 16L86 22L5 24L7 18L2 14L6 9L4 3Z"
         fill={fill}
-        fillOpacity={0.86}
-        stroke="#181A17"
-        strokeOpacity={0.38}
+        fillOpacity={0.88}
+        stroke="#111315"
+        strokeOpacity={0.36}
         strokeWidth={1.25}
         strokeLinejoin="round"
       />
       <path
         d="M16 7L22 19M32 6L37 18M50 6L55 18M68 6L73 17"
-        stroke="#181A17"
+        stroke="#111315"
         strokeOpacity={0.14}
         strokeWidth={1.2}
         strokeLinecap="round"
@@ -486,16 +488,18 @@ export interface MarginNoteProps {
   children: ReactNode;
   className?: string;
   rotate?: number;
-  tone?: "ink" | "graphite" | "ochre" | "coral" | "paper";
+  tone?: "cobalt" | "amber" | "ink" | "paper" | "graphite" | "ochre" | "coral";
   style?: CSSProperties;
 }
 
 const TONE_CLASS: Record<NonNullable<MarginNoteProps["tone"]>, string> = {
+  cobalt: "text-cobalt",
+  amber: "text-amber",
   ink: "text-ink",
-  graphite: "text-graphite",
-  ochre: "text-ochre",
-  coral: "text-coral",
   paper: "text-paper",
+  graphite: "text-graphite",
+  ochre: "text-amber",
+  coral: "text-cobalt",
 };
 
 /**

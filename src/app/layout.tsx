@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -33,6 +33,10 @@ const SITE_TITLE =
   "Msthfaa — Musthofa Agung Distyawan | Fullstack Developer & UI/UX Designer";
 const SITE_DESCRIPTION =
   "Portfolio of Musthofa Agung Distyawan (Msthfaa) — Fullstack Developer & UI/UX Designer crafting production web apps, industrial monitoring systems, and tactile interfaces.";
+
+export const viewport: Viewport = {
+  themeColor: "#FAF9F6",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -76,7 +80,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${anton.variable} ${plusJakartaSans.variable} ${caveat.variable}`}
     >
-      <body className="font-sans antialiased bg-paper text-ink overflow-x-clip selection:bg-ochre/45 selection:text-ink">
+      <body className="font-sans antialiased bg-paper text-ink overflow-x-clip selection:bg-cobalt-soft selection:text-ink">
         <LanguageProvider>
           <SketchNoteProvider>
             <DoodlePaperOverlay />

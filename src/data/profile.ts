@@ -22,6 +22,7 @@ export interface ProfileData {
   role: Localized<string>;
   headline: Localized<string>;
   tagline: Localized<string>;
+  shortBio: Localized<string>;
   aboutParagraphs: Localized<string[]>;
   location: string;
   shortLocation: string;
@@ -75,8 +76,12 @@ export const profile: ProfileData = {
     id: "Fullstack Developer & Desainer UI/UX",
   },
   tagline: {
-    en: "Informatics Engineering student at PENS crafting resilient industrial backends, interactive web apps, and thoughtful digital interfaces.",
-    id: "Mahasiswa Teknik Informatika di PENS yang merancang sistem backend industri yang tangguh, aplikasi web interaktif, dan antarmuka digital yang matang.",
+    en: "Informatics Engineering @ PENS — building resilient industrial systems & tactile interfaces.",
+    id: "Teknik Informatika @ PENS — merancang sistem industri tangguh & antarmuka taktil.",
+  },
+  shortBio: {
+    en: "Musthofa Agung Distyawan (Tyo), Informatics Engineering student at PENS & Fullstack Developer intern at PT JAI (Pasuruan). I build resilient offline-first systems and tactile, expressive web interfaces.",
+    id: "Musthofa Agung Distyawan (Tyo), mahasiswa Teknik Informatika PENS & Fullstack Developer intern di PT JAI (Pasuruan). Saya membangun sistem offline-first yang tangguh serta antarmuka web yang ekspresif.",
   },
   aboutParagraphs: {
     en: [
@@ -141,39 +146,39 @@ export const profile: ProfileData = {
   ],
   heroStats: [
     {
-      label: { en: "Industry Internships", id: "Magang Industri" },
+      label: { en: "Internships", id: "Magang" },
       value: { en: "2", id: "2" },
       note: { en: "PT JAI & CV. Mcflyon", id: "PT JAI & CV. Mcflyon" },
     },
     {
-      label: { en: "Factory Dashboard", id: "Dashboard Pabrik" },
+      label: { en: "Factory Suite", id: "Suite Pabrik" },
       value: { en: "8 Modules", id: "8 Modul" },
       note: {
-        en: "2-shift live & TV monitoring",
-        id: "Pemantauan 2-shift & TV live",
+        en: "2-shift TV monitoring",
+        id: "Pantau TV 2-shift",
       },
     },
     {
-      label: { en: "Featured Builds", id: "Karya Pilihan" },
+      label: { en: "Shipped Work", id: "Karya" },
       value: { en: "6 Projects", id: "6 Proyek" },
       note: {
-        en: "Telemetry, Web, Mobile & UI/UX",
-        id: "Telemetri, Web, Seluler & UI/UX",
+        en: "Telemetry, Web & UI",
+        id: "Telemetri, Web & UI",
       },
     },
   ],
   sketchNotes: {
     hero: {
-      en: "Edge telemetry to pixel-crisp UI — sketched & shipped in Surabaya.",
-      id: "Dari telemetri edge ke UI presisi — disketsa & dirilis dari Surabaya.",
+      en: "Edge telemetry to crisp UI — built in Surabaya.",
+      id: "Telemetri edge hingga UI rapi — dari Surabaya.",
     },
     about: {
-      en: "Hi, I'm Tyo! Builder of offline-first systems & clean interfaces.",
-      id: "Halo, aku Tyo! Perancang sistem offline-first & antarmuka rapi.",
+      en: "Offline-first systems & clean UI.",
+      id: "Sistem offline-first & antarmuka rapi.",
     },
     contact: {
-      en: "Always down to talk backend architecture, UI craft, or good coffee.",
-      id: "Selalu siap berdiskusi soal arsitektur backend, desain UI, atau kopi enak.",
+      en: "Open for backend, fullstack, or UI/UX chats.",
+      id: "Siap diskusi backend, fullstack, atau UI/UX.",
     },
   },
 };

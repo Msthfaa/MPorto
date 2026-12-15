@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -46,6 +46,35 @@ export interface ProjectDetailClientProps {
   nextProject: Project | null;
 }
 
+const PIPELINE_BUS_PATH =
+  "M30 22 C150 8, 250 36, 360 22 C470 8, 560 36, 670 22 C780 8, 880 34, 970 22";
+
+const PIPELINE_ACCENT_STYLES: Record<
+  PipelineStep["accent"],
+  { idle: string; active: string; badge: string }
+> = {
+  ink: {
+    idle: "bg-white hover:bg-stone text-ink border-ink",
+    active: "bg-obsidian text-paper border-ink ink-shadow-sm -translate-y-0.5",
+    badge: "bg-stone text-ink border-ink/40",
+  },
+  ochre: {
+    idle: "bg-white hover:bg-amber/15 text-ink border-ink",
+    active: "bg-amber text-ink border-ink ink-shadow-sm -translate-y-0.5",
+    badge: "bg-amber/25 text-ink border-ink/40",
+  },
+  coral: {
+    idle: "bg-white hover:bg-cobalt-soft/60 text-ink border-ink",
+    active: "bg-cobalt text-white border-ink ink-shadow-sm -translate-y-0.5",
+    badge: "bg-cobalt-soft text-cobalt border-cobalt/40",
+  },
+  forest: {
+    idle: "bg-white hover:bg-cobalt-soft/50 text-ink border-ink",
+    active: "bg-cobalt text-white border-ink ink-shadow-sm -translate-y-0.5",
+    badge: "bg-cobalt-soft text-cobalt border-cobalt/40",
+  },
+};
+
 function RepoIcon({ type }: { type: ProjectLink["type"] }) {
   if (type === "github") {
     return (
@@ -80,12 +109,40 @@ function RepoIcon({ type }: { type: ProjectLink["type"] }) {
   return <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />;
 }
 
-const STEP_ACCENT_BADGE: Record<PipelineStep["accent"], string> = {
-  ink: "bg-obsidian text-paper",
-  ochre: "bg-ochre text-ink",
-  coral: "bg-coral text-paper",
-  forest: "bg-forest text-paper",
-};
+function PipelineConnectorArrow() {
+  return (
+    <div
+      aria-hidden="true"
+      className="hidden lg:flex items-center justify-center w-7 shrink-0 text-ink"
+    >
+      <svg
+        width={28}
+        height={24}
+        viewBox="0 0 36 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="overflow-visible"
+      >
+        <path
+          className="detail-pipeline-arrow draw-svg"
+          d="M2 13C11 10 21 10 31 12"
+          stroke="currentColor"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          className="detail-pipeline-arrow draw-svg"
+          d="M24 6.5L32.5 12.2L24.5 18"
+          stroke="#2563EB"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
 
 type AlgoMode = "quicksort" | "insertion" | "binary";
 
@@ -529,18 +586,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
     binaryFrames[Math.min(stepIdx, binaryFrames.length - 1)];
 
   return (
-    <div className="relative bg-paper p-5 sm:p-7">
-      {/* Subtle sketchbook dot grid */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-30 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(#181A17 0.8px, transparent 0.8px)",
-          backgroundSize: "16px 16px",
-        }}
-      />
-
+    <div className="relative bg-paper sketch-dot-grid p-5 sm:p-7">
       <div className="relative z-10 space-y-5">
         {/* Controls Toolbar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-ink/15">
@@ -566,8 +612,8 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
                   onClick={() => handleModeChange(tab.id)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border-2 border-ink transition-all cursor-pointer ${
                     active
-                      ? "bg-ochre text-ink ink-shadow-sm"
-                      : "bg-stone text-ink hover:bg-paper"
+                      ? "bg-cobalt text-white ink-shadow-sm"
+                      : "bg-white text-ink hover:bg-stone"
                   }`}
                 >
                   {tab.label}
@@ -584,7 +630,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
                 if (stepIdx >= totalFrames - 1) setStepIdx(0);
                 setIsPlaying((prev) => !prev);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-forest text-paper text-xs font-bold border-2 border-ink cursor-pointer hover:opacity-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber text-ink text-xs font-bold border-2 border-ink cursor-pointer hover:opacity-95"
             >
               {isPlaying ? (
                 <>
@@ -602,7 +648,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={(e) => handleStep(e.currentTarget)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone text-ink text-xs font-bold border-2 border-ink cursor-pointer hover:bg-ochre/30"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-ink text-xs font-bold border-2 border-ink cursor-pointer hover:bg-cobalt-soft"
             >
               <StepForward className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{vizCopy.step}</span>
@@ -611,7 +657,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={(e) => handleReset(e.currentTarget)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-paper text-ink text-xs font-bold border-2 border-ink cursor-pointer hover:bg-stone"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone text-ink text-xs font-bold border-2 border-ink cursor-pointer hover:bg-white"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{vizCopy.reset}</span>
@@ -622,19 +668,18 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
         {/* Visualizer Stage */}
         {mode !== "binary" ? (
           <div className="space-y-4">
-            {/* Legend & Live Metrics */}
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-sm bg-coral border border-ink" />
+                  <span className="w-3 h-3 rounded-sm bg-amber border border-ink" />
                   {vizCopy.pivotKey}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-sm bg-ochre border border-ink" />
+                  <span className="w-3 h-3 rounded-sm bg-cobalt border border-ink" />
                   {vizCopy.activeSwap}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-sm bg-forest border border-ink" />
+                  <span className="w-3 h-3 rounded-sm bg-obsidian border border-ink" />
                   {vizCopy.sorted}
                 </span>
               </div>
@@ -643,18 +688,17 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
                 <span>
                   {vizCopy.stepLabel} {stepIdx + 1}/{totalFrames}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-stone border border-ink/40">
+                <span className="px-2 py-0.5 rounded bg-white border border-ink/50">
                   {locale === "id" ? "bdg" : "cmp"}:{" "}
                   {currentSortFrame.comparisons}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-stone border border-ink/40">
+                <span className="px-2 py-0.5 rounded bg-white border border-ink/50">
                   {locale === "id" ? "tukar" : "swaps"}:{" "}
                   {currentSortFrame.swaps}
                 </span>
               </div>
             </div>
 
-            {/* Bars */}
             <div className="h-52 sm:h-60 flex items-end gap-2.5 sm:gap-4 pt-6 px-2 border-b-2 border-ink">
               {currentSortFrame.values.map((value, idx) => {
                 const isPivot = currentSortFrame.pivot === idx;
@@ -663,11 +707,11 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
                 const isSorted = currentSortFrame.sorted.includes(idx);
 
                 const barColor = isPivot
-                  ? "bg-coral text-paper"
+                  ? "bg-amber text-ink"
                   : isSwapped || isActive
-                    ? "bg-ochre text-ink"
+                    ? "bg-cobalt text-white"
                     : isSorted
-                      ? "bg-forest text-paper"
+                      ? "bg-obsidian text-paper"
                       : "bg-stone text-ink";
 
                 return (
@@ -675,7 +719,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
                     key={idx}
                     className="flex-1 flex flex-col items-center justify-end h-full gap-1.5"
                   >
-                    <span className="font-mono text-[10px] font-bold text-coral h-3.5">
+                    <span className="font-mono text-[10px] font-bold text-cobalt h-3.5">
                       {isPivot
                         ? "PIVOT"
                         : isSwapped
@@ -699,7 +743,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
 
             <p
               aria-live="polite"
-              className="rounded-xl bg-stone ink-border px-4 py-2.5 font-mono text-xs sm:text-sm text-ink"
+              className="rounded-xl bg-white ink-border px-4 py-2.5 font-mono text-xs sm:text-sm text-ink"
             >
               {currentSortFrame.note}
             </p>
@@ -707,14 +751,14 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
         ) : (
           <div className="space-y-5 py-3">
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-              <span className="px-2.5 py-1 rounded bg-ochre/35 border border-ink font-bold text-ink">
+              <span className="px-2.5 py-1 rounded bg-amber/30 border border-ink font-bold text-ink">
                 {vizCopy.targetLabel} = {currentBinaryFrame.target}
               </span>
               <div className="flex items-center gap-3 tabular-nums font-bold text-ink">
                 <span>
                   {vizCopy.stepLabel} {stepIdx + 1}/{totalFrames}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-stone border border-ink/40">
+                <span className="px-2 py-0.5 rounded bg-white border border-ink/50">
                   {locale === "id" ? "bdg" : "cmp"}:{" "}
                   {currentBinaryFrame.comparisons}
                 </span>
@@ -741,23 +785,19 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
                     <div
                       className={`w-full py-4 rounded-xl border-2 border-ink text-center font-mono text-base font-extrabold tabular-nums transition-all ${
                         isFound
-                          ? "bg-forest text-paper ink-shadow-sm -translate-y-1"
+                          ? "bg-cobalt text-white ink-shadow-sm -translate-y-1"
                           : isMid
-                            ? "bg-ochre text-ink ink-shadow-sm -translate-y-0.5"
+                            ? "bg-amber text-ink ink-shadow-sm -translate-y-0.5"
                             : inRange
-                              ? "bg-paper text-ink"
-                              : "bg-stone/50 text-graphite opacity-45"
+                              ? "bg-white text-ink"
+                              : "bg-stone/60 text-graphite opacity-45"
                       }`}
                     >
                       {val}
                     </div>
                     <span
                       className={`font-mono text-[11px] font-bold h-4 ${
-                        isFound
-                          ? "text-forest"
-                          : isMid
-                            ? "text-coral"
-                            : "text-ink"
+                        isFound || isMid ? "text-cobalt" : "text-ink"
                       }`}
                     >
                       {pointers.join(" / ")}
@@ -769,7 +809,7 @@ function AlgorithmSketchWorkbench({ locale }: { locale: Locale }) {
 
             <p
               aria-live="polite"
-              className="rounded-xl bg-stone ink-border px-4 py-2.5 font-mono text-xs sm:text-sm text-ink"
+              className="rounded-xl bg-white ink-border px-4 py-2.5 font-mono text-xs sm:text-sm text-ink"
             >
               {currentBinaryFrame.note}
             </p>
@@ -787,12 +827,23 @@ export default function ProjectDetailClient({
 }: ProjectDetailClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const pipelineBusPathRef = useRef<SVGPathElement>(null);
+  const pipelinePulseRef = useRef<SVGGElement>(null);
+  const pipelineInspectorRef = useRef<HTMLDivElement>(null);
+
   const { showNotes, toggleNotes } = useSketchNotes();
   const { locale, setLocale, isSwitching } = useLanguage();
 
   const commonCopy = uiCopy[locale].common;
   const projectsCopy = uiCopy[locale].projects;
   const copy = uiCopy[locale].projectDetail;
+
+  const pipelineSteps = project.pipelineSteps ?? [];
+  const [activeStepId, setActiveStepId] = useState<string>(
+    pipelineSteps[0]?.id ?? ""
+  );
+  const activeStep =
+    pipelineSteps.find((step) => step.id === activeStepId) ?? pipelineSteps[0];
 
   const title = t(project.title, locale);
   const subtitle = t(project.subtitle, locale);
@@ -815,6 +866,45 @@ export default function ProjectDetailClient({
   const formattedTotal = String(projects.length).padStart(2, "0");
 
   const isContainPreview = project.slug === "sela";
+
+  const handleStepSelect = (
+    stepId: string,
+    event: MouseEvent<HTMLButtonElement>
+  ) => {
+    setActiveStepId(stepId);
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) return;
+
+    gsap.fromTo(
+      event.currentTarget,
+      { scale: 0.96, rotation: -1.8 },
+      {
+        scale: 1,
+        rotation: 0,
+        duration: 0.45,
+        ease: DOODLE_WIGGLE,
+        clearProps: "transform",
+      }
+    );
+
+    if (pipelineInspectorRef.current) {
+      gsap.fromTo(
+        pipelineInspectorRef.current,
+        { y: 6, opacity: 0.78 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.32,
+          ease: SKETCH_EASE,
+          clearProps: "transform,opacity",
+        }
+      );
+    }
+  };
 
   useGSAP(
     () => {
@@ -919,8 +1009,73 @@ export default function ProjectDetailClient({
         }
       });
 
+      mm.add(
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const busPath = pipelineBusPathRef.current;
+          const pulse = pipelinePulseRef.current;
+          if (!busPath || !pulse) return;
+
+          gsap.set(busPath, { drawSVG: "0%" });
+          gsap.set(pulse, { opacity: 0, scale: 0.8 });
+
+          const busTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: ".detail-pipeline-section",
+              start: "top 82%",
+              once: true,
+            },
+          });
+
+          busTl.to(busPath, {
+            drawSVG: "100%",
+            duration: 0.95,
+            ease: SKETCH_EASE,
+          });
+
+          busTl.to(
+            pulse,
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.3,
+              ease: SKETCH_EASE,
+            },
+            "-=0.2"
+          );
+
+          const pulseTween = gsap.to(pulse, {
+            motionPath: {
+              path: busPath,
+              align: busPath,
+              alignOrigin: [0.5, 0.5],
+              autoRotate: true,
+            },
+            duration: 4.6,
+            ease: "none",
+            repeat: -1,
+            paused: true,
+          });
+
+          busTl.call(() => {
+            pulseTween.play();
+          });
+
+          return () => {
+            pulseTween.kill();
+            busTl.kill();
+          };
+        }
+      );
+
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(".draw-svg, .detail-pipeline-arrow", { drawSVG: "100%" });
+        if (pipelineBusPathRef.current) {
+          gsap.set(pipelineBusPathRef.current, { drawSVG: "100%" });
+        }
+        if (pipelinePulseRef.current) {
+          gsap.set(pipelinePulseRef.current, { opacity: 0.85, x: 500, y: 22 });
+        }
       });
 
       return () => mm.revert();
@@ -931,14 +1086,14 @@ export default function ProjectDetailClient({
   return (
     <div
       ref={containerRef}
-      className="min-h-screen bg-paper text-ink selection:bg-ochre/45"
+      className="min-h-screen bg-paper sketch-dot-grid text-ink selection:bg-cobalt-soft"
     >
       {/* Top Sketchbook Navigation Strip */}
-      <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b-2 border-ink/15">
+      <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b-2 border-ink">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone ink-border text-xs sm:text-sm font-bold text-ink hover:bg-ochre transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white ink-border text-xs sm:text-sm font-bold text-ink hover:bg-amber transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>{copy.backToProjects}</span>
@@ -962,7 +1117,7 @@ export default function ProjectDetailClient({
                 onClick={() => setLocale("en")}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide transition-colors cursor-pointer ${
                   locale === "en"
-                    ? "bg-ochre text-ink border border-ink"
+                    ? "bg-cobalt text-white"
                     : "text-graphite hover:text-ink"
                 }`}
               >
@@ -975,7 +1130,7 @@ export default function ProjectDetailClient({
                 onClick={() => setLocale("id")}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide transition-colors cursor-pointer ${
                   locale === "id"
-                    ? "bg-ochre text-ink border border-ink"
+                    ? "bg-cobalt text-white"
                     : "text-graphite hover:text-ink"
                 }`}
               >
@@ -990,7 +1145,7 @@ export default function ProjectDetailClient({
               aria-pressed={showNotes}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border-2 border-ink transition-colors cursor-pointer ${
                 showNotes
-                  ? "bg-ochre text-ink"
+                  ? "bg-cobalt-soft text-cobalt"
                   : "bg-stone text-graphite hover:text-ink"
               }`}
             >
@@ -1011,25 +1166,28 @@ export default function ProjectDetailClient({
         {/* Case Study Header */}
         <section className="space-y-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full bg-ochre text-ink ink-border text-xs font-extrabold uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-full bg-cobalt text-white ink-border text-xs font-extrabold uppercase tracking-wider">
               {projectsCopy.categories[project.category]}
             </span>
             <span className="px-3 py-1 rounded-full bg-obsidian text-paper text-xs font-mono tabular-nums">
               {period}
             </span>
-            <span className="px-3 py-1 rounded-full bg-stone border border-ink/60 text-xs font-semibold text-ink">
+            <span className="px-3 py-1 rounded-full bg-white border border-ink text-xs font-semibold text-ink">
               {role}
             </span>
             {project.organization && (
-              <span className="px-3 py-1 rounded-full bg-forest text-paper text-xs font-semibold">
+              <span className="px-3 py-1 rounded-full bg-amber text-ink ink-border text-xs font-bold">
                 {project.organization}
               </span>
             )}
           </div>
 
           {project.isConfidential && visibilityNote && (
-            <div className="rounded-xl bg-forest/10 border-2 border-forest/40 px-4 py-3 flex items-start gap-2.5 text-forest text-xs sm:text-sm font-medium">
-              <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="rounded-xl bg-cobalt-soft/65 border-2 border-cobalt px-4 py-3 flex items-start gap-2.5 text-ink text-xs sm:text-sm font-medium">
+              <ShieldCheck
+                className="w-4 h-4 text-cobalt shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
               <span>{visibilityNote}</span>
             </div>
           )}
@@ -1045,9 +1203,9 @@ export default function ProjectDetailClient({
             <DoodleUnderline
               variant="swoosh"
               strokeWidth={2.5}
-              className="case-study-underline text-ochre max-w-md mt-2"
+              className="case-study-underline text-cobalt max-w-md mt-2"
             />
-            <p className="text-base sm:text-lg font-bold text-forest mt-4">
+            <p className="text-base sm:text-lg font-bold text-cobalt mt-4">
               {subtitle}
             </p>
             <p className="text-sm sm:text-base text-graphite leading-relaxed max-w-3xl mt-3">
@@ -1058,7 +1216,7 @@ export default function ProjectDetailClient({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <MarginNote
               rotate={-1.5}
-              tone="coral"
+              tone="cobalt"
               className="text-lg sm:text-xl"
             >
               “{sketchNote}”
@@ -1072,7 +1230,7 @@ export default function ProjectDetailClient({
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian text-paper text-xs sm:text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:bg-forest transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian text-paper text-xs sm:text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:bg-cobalt transition-all"
                   >
                     <RepoIcon type={link.type} />
                     <span>{t(link.label, locale)}</span>
@@ -1086,21 +1244,21 @@ export default function ProjectDetailClient({
         {/* Hero Preview Stage */}
         <section aria-label="Project visual preview" className="relative">
           <DoodleTape
-            variant="kraft"
+            variant="cobalt"
             rotation={-6}
             className="absolute -top-3.5 left-5 sm:left-8 z-20"
           />
           <DoodleTape
-            variant="ochre"
+            variant="amber"
             rotation={5}
             className="hidden sm:block absolute -top-3.5 right-8 z-20"
           />
 
-          <div className="rounded-2xl bg-stone ink-border ink-shadow overflow-hidden">
+          <div className="rounded-2xl bg-white ink-border ink-shadow overflow-hidden">
             <div className="bg-obsidian text-paper px-4 py-2.5 flex items-center justify-between text-xs font-mono">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-coral" />
-                <span className="w-2.5 h-2.5 rounded-full bg-ochre" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber" />
+                <span className="w-2.5 h-2.5 rounded-full bg-cobalt" />
                 <span className="w-2.5 h-2.5 rounded-full bg-paper/40" />
                 <span className="ml-2 text-paper/85">
                   {project.previewVariant === "algorithm-visualizer"
@@ -1108,7 +1266,7 @@ export default function ProjectDetailClient({
                     : project.slug}
                 </span>
               </div>
-              <span className="text-ochre font-bold uppercase">
+              <span className="text-amber font-bold uppercase">
                 {project.previewVariant === "algorithm-visualizer"
                   ? copy.liveSketchDemo
                   : projectsCopy.categories[project.category]}
@@ -1136,7 +1294,7 @@ export default function ProjectDetailClient({
           </div>
         </section>
 
-        {/* Metrics Row (when present) */}
+        {/* Metrics Row */}
         {project.metrics && project.metrics.length > 0 && (
           <section
             aria-label="Key project metrics"
@@ -1145,7 +1303,7 @@ export default function ProjectDetailClient({
             {project.metrics.map((metric) => (
               <div
                 key={metric.label.en}
-                className="rounded-2xl bg-stone ink-border ink-shadow-sm p-4 sm:p-5"
+                className="rounded-2xl bg-white ink-border ink-shadow-sm p-4 sm:p-5"
               >
                 <p className="font-display text-2xl sm:text-3xl text-ink tabular-nums leading-none">
                   {t(metric.value, locale)}
@@ -1168,10 +1326,10 @@ export default function ProjectDetailClient({
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-2xl bg-stone ink-border ink-shadow-sm p-6 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="px-2.5 py-1 rounded-md bg-coral text-paper text-xs font-bold uppercase tracking-widest">
+              <span className="px-2.5 py-1 rounded-md bg-amber text-ink ink-border text-xs font-bold uppercase tracking-widest">
                 {copy.problemBadge}
               </span>
-              <DoodleSparkle size={18} className="text-coral" />
+              <DoodleSparkle size={18} className="text-amber" />
             </div>
             <h2 className="font-display text-2xl uppercase tracking-tight text-ink">
               {copy.problemHeading}
@@ -1181,28 +1339,28 @@ export default function ProjectDetailClient({
             </p>
           </div>
 
-          <div className="rounded-2xl bg-forest text-paper ink-border ink-shadow-sm p-6 space-y-3">
+          <div className="rounded-2xl bg-obsidian text-paper ink-border ink-shadow-sm p-6 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="px-2.5 py-1 rounded-md bg-ochre text-ink text-xs font-bold uppercase tracking-widest">
+              <span className="px-2.5 py-1 rounded-md bg-cobalt text-white text-xs font-bold uppercase tracking-widest">
                 {copy.solutionBadge}
               </span>
-              <DoodleSparkle size={18} className="text-ochre" />
+              <DoodleSparkle size={18} className="text-amber" />
             </div>
             <h2 className="font-display text-2xl uppercase tracking-tight text-paper">
               {copy.solutionHeading}
             </h2>
-            <p className="text-sm sm:text-base text-paper/95 leading-relaxed">
+            <p className="text-sm sm:text-base text-paper/90 leading-relaxed">
               {solution}
             </p>
           </div>
         </section>
 
-        {/* Architecture Pipeline Steps (when present) */}
-        {project.pipelineSteps && project.pipelineSteps.length > 0 && (
+        {/* Interactive 5-Stage Telemetry Pipeline (when present) */}
+        {pipelineSteps.length > 0 && activeStep && (
           <section className="detail-pipeline-section rounded-2xl bg-stone ink-border ink-shadow p-6 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-forest">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-cobalt">
                   <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                   {copy.pipelineEyebrow}
                 </span>
@@ -1210,93 +1368,159 @@ export default function ProjectDetailClient({
                   {copy.pipelineHeading}
                 </h2>
               </div>
-              <MarginNote rotate={-1.5} tone="coral" className="text-base">
+              <MarginNote rotate={-1.5} tone="cobalt" className="text-base">
                 {copy.pipelineNote}
               </MarginNote>
             </div>
 
-            <div className="space-y-4">
-              {project.pipelineSteps.map((step, idx) => (
-                <div key={step.id} className="space-y-3">
-                  <div className="rounded-xl bg-paper ink-border p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4">
-                    <div className="space-y-2 max-w-2xl">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-md font-mono text-xs font-extrabold tabular-nums ${STEP_ACCENT_BADGE[step.accent]}`}
-                        >
-                          {copy.stepPrefix} {step.stepNumber}
+            {/* Desktop Telemetry Bus with DrawSVG + MotionPathPulse */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block w-full px-6 -mb-2 pointer-events-none select-none"
+            >
+              <svg
+                viewBox="0 0 1000 44"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-full h-9 overflow-visible"
+              >
+                <path
+                  d={PIPELINE_BUS_PATH}
+                  stroke="#111315"
+                  strokeOpacity={0.16}
+                  strokeWidth={1.75}
+                  strokeDasharray="4 6"
+                  strokeLinecap="round"
+                />
+                <path
+                  ref={pipelineBusPathRef}
+                  className="draw-svg"
+                  d={PIPELINE_BUS_PATH}
+                  stroke="#2563EB"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                />
+                <g ref={pipelinePulseRef}>
+                  <circle
+                    cx={0}
+                    cy={0}
+                    r={8}
+                    fill="#F59E0B"
+                    stroke="#111315"
+                    strokeWidth={2}
+                  />
+                  <circle cx={0} cy={0} r={3} fill="#2563EB" />
+                </g>
+              </svg>
+            </div>
+
+            {/* Interactive 5-Stage Track */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2.5">
+              {pipelineSteps.map((step, idx) => {
+                const isSelected = step.id === activeStep.id;
+                const palette = PIPELINE_ACCENT_STYLES[step.accent];
+                const isLightText =
+                  isSelected &&
+                  (step.accent === "ink" ||
+                    step.accent === "coral" ||
+                    step.accent === "forest");
+
+                return (
+                  <div key={step.id} className="contents">
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={(e) => handleStepSelect(step.id, e)}
+                      className={`text-left rounded-xl border-2 p-3.5 transition-colors duration-200 cursor-pointer flex flex-col justify-between gap-2 ${
+                        isSelected ? palette.active : palette.idle
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 w-full">
+                        <span className="font-mono text-xs font-extrabold tabular-nums">
+                          {step.stepNumber}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-stone border border-ink/50 text-[11px] font-bold text-ink">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                            isSelected
+                              ? "bg-white text-ink border-ink/40"
+                              : palette.badge
+                          }`}
+                        >
                           {t(step.badge, locale)}
                         </span>
-                        <h3 className="text-base sm:text-lg font-bold text-ink">
-                          {t(step.title, locale)}
-                        </h3>
                       </div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-forest">
-                        {t(step.subtitle, locale)}
-                      </p>
-                      <p className="text-sm text-ink/85 leading-relaxed">
-                        {t(step.description, locale)}
-                      </p>
-                    </div>
 
-                    <div className="flex flex-wrap gap-1.5 md:max-w-[240px] md:justify-end shrink-0">
-                      {step.tech.map((techItem) => (
-                        <span
-                          key={techItem}
-                          className="px-2.5 py-1 rounded-md bg-stone border border-ink/60 text-[11px] font-mono font-semibold text-ink"
+                      <div>
+                        <p className="text-xs sm:text-sm font-bold leading-snug">
+                          {t(step.title, locale)}
+                        </p>
+                        <p
+                          className={`text-[11px] mt-0.5 leading-snug ${
+                            isLightText
+                              ? "text-white/85"
+                              : isSelected
+                                ? "text-ink/80"
+                                : "text-graphite"
+                          }`}
                         >
-                          {techItem}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                          {t(step.subtitle, locale)}
+                        </p>
+                      </div>
+                    </button>
 
-                  {idx < project.pipelineSteps!.length - 1 && (
-                    <div
-                      aria-hidden="true"
-                      className="flex justify-center py-0.5 text-ink"
-                    >
-                      <svg
-                        width={24}
-                        height={28}
-                        viewBox="0 0 24 28"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          className="detail-pipeline-arrow draw-svg"
-                          d="M12 2C11 9 13 17 12 24"
-                          stroke="currentColor"
-                          strokeWidth={2}
-                          strokeLinecap="round"
-                        />
-                        <path
-                          className="detail-pipeline-arrow draw-svg"
-                          d="M6.5 18.5L12 25L17.5 18.5"
-                          stroke="#D95D39"
-                          strokeWidth={2}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </div>
-                  )}
+                    {idx < pipelineSteps.length - 1 && (
+                      <PipelineConnectorArrow />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Active Stage Inspector */}
+            <div
+              ref={pipelineInspectorRef}
+              aria-live="polite"
+              className="rounded-xl bg-white ink-border p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-obsidian text-paper font-mono text-xs font-bold tabular-nums">
+                    {copy.stepPrefix} {activeStep.stepNumber}
+                  </span>
+                  <span className="text-sm sm:text-base font-bold text-ink">
+                    {t(activeStep.title, locale)}
+                  </span>
+                  <span className="text-xs font-semibold text-cobalt">
+                    — {t(activeStep.subtitle, locale)}
+                  </span>
                 </div>
-              ))}
+                <p className="text-xs sm:text-sm text-graphite leading-relaxed">
+                  {t(activeStep.description, locale)}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 shrink-0">
+                {activeStep.tech.map((techItem) => (
+                  <span
+                    key={techItem}
+                    className="px-2.5 py-1 rounded-md bg-stone border border-ink/50 text-[11px] font-mono font-semibold text-ink"
+                  >
+                    {techItem}
+                  </span>
+                ))}
+              </div>
             </div>
           </section>
         )}
 
         {/* Engineering Highlights & Tech Stack */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 rounded-2xl bg-paper ink-border ink-shadow-sm p-6 sm:p-7 space-y-5">
+          <div className="lg:col-span-8 rounded-2xl bg-white ink-border ink-shadow-sm p-6 sm:p-7 space-y-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-2xl sm:text-3xl uppercase tracking-tight text-ink">
                 {copy.highlightsHeading}
               </h2>
-              <DoodleSparkle size={20} className="text-ochre" variant="filled" />
+              <DoodleSparkle size={20} className="text-amber" variant="filled" />
             </div>
 
             <ol className="space-y-4">
@@ -1305,7 +1529,7 @@ export default function ProjectDetailClient({
                   key={highlight}
                   className="flex items-start gap-3.5 pb-4 border-b border-ink/15 last:border-b-0 last:pb-0"
                 >
-                  <span className="w-7 h-7 rounded-lg bg-ochre text-ink border-2 border-ink font-mono text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
+                  <span className="w-7 h-7 rounded-lg bg-amber text-ink border-2 border-ink font-mono text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums mt-0.5">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <p className="text-sm sm:text-base text-ink/90 leading-relaxed">
@@ -1325,7 +1549,7 @@ export default function ProjectDetailClient({
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 rounded-lg bg-paper border-2 border-ink text-xs font-bold text-ink"
+                    className="px-3 py-1.5 rounded-lg bg-white border-2 border-ink text-xs font-bold text-ink"
                   >
                     {tech}
                   </span>
@@ -1335,7 +1559,7 @@ export default function ProjectDetailClient({
 
             {project.links.length > 0 && (
               <div className="rounded-2xl bg-obsidian text-paper ink-border ink-shadow-sm p-6 space-y-3">
-                <h2 className="font-display text-xl uppercase tracking-tight text-ochre">
+                <h2 className="font-display text-xl uppercase tracking-tight text-amber">
                   {copy.sourceLinksHeading}
                 </h2>
                 <div className="flex flex-col gap-2.5">
@@ -1345,7 +1569,7 @@ export default function ProjectDetailClient({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-paper text-ink text-xs sm:text-sm font-bold border-2 border-ink hover:bg-ochre transition-colors"
+                      className="inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold border-2 border-ink hover:bg-cobalt hover:text-white transition-colors"
                     >
                       <span className="inline-flex items-center gap-2">
                         <RepoIcon type={link.type} />
@@ -1370,7 +1594,7 @@ export default function ProjectDetailClient({
           {prevProject ? (
             <Link
               href={`/projects/${prevProject.slug}`}
-              className="group rounded-2xl bg-stone ink-border ink-shadow-sm p-5 hover:bg-ochre/25 hover:-translate-y-0.5 transition-all flex items-center justify-between gap-4"
+              className="group rounded-2xl bg-white ink-border ink-shadow-sm p-5 hover:bg-cobalt-soft/50 hover:-translate-y-0.5 transition-all flex items-center justify-between gap-4"
             >
               <div className="space-y-1">
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-graphite">
@@ -1392,7 +1616,7 @@ export default function ProjectDetailClient({
           {nextProject ? (
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="group rounded-2xl bg-stone ink-border ink-shadow-sm p-5 hover:bg-ochre/25 hover:-translate-y-0.5 transition-all flex items-center justify-end text-right gap-4"
+              className="group rounded-2xl bg-white ink-border ink-shadow-sm p-5 hover:bg-cobalt-soft/50 hover:-translate-y-0.5 transition-all flex items-center justify-end text-right gap-4"
             >
               <div className="space-y-1">
                 <span className="inline-flex items-center justify-end gap-1.5 text-xs font-mono font-bold uppercase text-graphite">

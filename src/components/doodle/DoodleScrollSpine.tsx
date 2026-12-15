@@ -159,17 +159,17 @@ export function DoodleScrollSpine() {
           strokeDasharray="3 5"
         />
 
-        {/* Active organic ink curve drawn via GSAP DrawSVGPlugin */}
+        {/* Active organic cobalt ink curve drawn via GSAP DrawSVGPlugin */}
         <path
           ref={threadRef}
           className="draw-svg doodle-draw"
           d={MARGIN_CURVE_PATH}
-          stroke="#D95D39"
+          stroke="#2563EB"
           strokeWidth={2.2}
           strokeLinecap="round"
         />
 
-        {/* Milestone diamond ticks along the sketchbook curve */}
+        {/* Milestone amber diamond ticks along the sketchbook curve */}
         <g ref={ticksRef}>
           {MILESTONE_POINTS.map((pt, index) => (
             <path
@@ -177,28 +177,28 @@ export function DoodleScrollSpine() {
               d={`M${pt.x} ${pt.y - 4.5}L${pt.x + 4.5} ${pt.y}L${pt.x} ${
                 pt.y + 4.5
               }L${pt.x - 4.5} ${pt.y}Z`}
-              fill="#F2B134"
-              stroke="#181A17"
+              fill="#F59E0B"
+              stroke="#111315"
               strokeWidth={1.5}
               strokeLinejoin="round"
             />
           ))}
         </g>
 
-        {/* Travelling ink-spark nib riding the curve via MotionPathPlugin */}
+        {/* Travelling Jet Ink / Cobalt nib riding the curve via MotionPathPlugin */}
         <g ref={nibRef}>
           <circle
             cx={0}
             cy={0}
             r={7.5}
-            fill="#F6F1E7"
-            stroke="#181A17"
+            fill="#FAF9F6"
+            stroke="#111315"
             strokeWidth={1.75}
           />
           <path
             d="M0 -5.2C0.8 -1.6 1.6 -0.8 5.2 0C1.6 0.8 0.8 1.6 0 5.2C-0.8 1.6 -1.6 0.8 -5.2 0C-1.6 -0.8 -0.8 -1.6 0 -5.2Z"
-            fill="#D95D39"
-            stroke="#181A17"
+            fill="#2563EB"
+            stroke="#111315"
             strokeWidth={1}
             strokeLinejoin="round"
           />

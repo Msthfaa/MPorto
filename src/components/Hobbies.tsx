@@ -21,7 +21,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           viewBox="0 0 36 36"
           fill="none"
           aria-hidden="true"
-          className="w-7 h-7 text-ink overflow-visible"
+          className="w-6 h-6 text-ink overflow-visible"
         >
           <path
             className="hobby-draw draw-svg doodle-draw"
@@ -41,7 +41,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           <path
             className="hobby-draw draw-svg doodle-draw"
             d="M6 32C11 32 16 33 22 31"
-            stroke="#D95D39"
+            stroke="#2563EB"
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -53,7 +53,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           viewBox="0 0 36 36"
           fill="none"
           aria-hidden="true"
-          className="w-7 h-7 text-ink overflow-visible"
+          className="w-6 h-6 text-ink overflow-visible"
         >
           <path
             className="hobby-draw draw-svg doodle-draw"
@@ -66,7 +66,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           <path
             className="hobby-draw draw-svg doodle-draw"
             d="M27.5 23.5V30.5M24 27H31"
-            stroke="#D95D39"
+            stroke="#2563EB"
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -78,7 +78,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           viewBox="0 0 36 36"
           fill="none"
           aria-hidden="true"
-          className="w-7 h-7 text-ink overflow-visible"
+          className="w-6 h-6 text-ink overflow-visible"
         >
           <rect
             className="hobby-draw draw-svg doodle-draw"
@@ -97,7 +97,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
             width="7"
             height="7"
             rx="1"
-            stroke="#D95D39"
+            stroke="#2563EB"
             strokeWidth={2}
           />
           <path
@@ -115,7 +115,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           viewBox="0 0 36 36"
           fill="none"
           aria-hidden="true"
-          className="w-7 h-7 text-ink overflow-visible"
+          className="w-6 h-6 text-ink overflow-visible"
         >
           <path
             className="hobby-draw draw-svg doodle-draw"
@@ -134,7 +134,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           <path
             className="hobby-draw draw-svg doodle-draw"
             d="M12 10C12 8 13.5 7 13.5 5M18 10C18 8 19.5 7 19.5 5"
-            stroke="#D95D39"
+            stroke="#2563EB"
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -146,7 +146,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           viewBox="0 0 36 36"
           fill="none"
           aria-hidden="true"
-          className="w-7 h-7 text-ink overflow-visible"
+          className="w-6 h-6 text-ink overflow-visible"
         >
           <path
             className="hobby-draw draw-svg doodle-draw"
@@ -159,7 +159,7 @@ function HobbyDoodleIcon({ iconName }: { iconName: HobbyItem["iconName"] }) {
           <path
             className="hobby-draw draw-svg doodle-draw"
             d="M5 10L8 12M28 24L31 26"
-            stroke="#D95D39"
+            stroke="#2563EB"
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -195,8 +195,8 @@ export default function Hobbies() {
 
   const dragHint =
     locale === "id"
-      ? "Seret & lepaskan coretan ini!"
-      : "Drag & toss the doodles!";
+      ? "Seret & lepaskan stiker ini!"
+      : "Drag & toss the stickers!";
 
   useGSAP(
     () => {
@@ -208,15 +208,15 @@ export default function Hobbies() {
         const cards = gsap.utils.toArray<HTMLElement>(".hobby-draggable");
         if (cards.length > 0) {
           gsap.from(cards, {
-            y: 24,
+            y: 20,
             scale: 0.94,
-            duration: 0.6,
-            stagger: 0.07,
+            duration: 0.55,
+            stagger: 0.06,
             ease: SKETCH_EASE,
             clearProps: "transform",
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 84%",
+              start: "top 86%",
               once: true,
             },
           });
@@ -229,12 +229,12 @@ export default function Hobbies() {
             { drawSVG: "0%" },
             {
               drawSVG: "100%",
-              duration: 0.75,
-              stagger: 0.05,
+              duration: 0.7,
+              stagger: 0.04,
               ease: SKETCH_EASE,
               scrollTrigger: {
                 trigger: sectionRef.current,
-                start: "top 82%",
+                start: "top 84%",
                 once: true,
               },
             }
@@ -299,34 +299,34 @@ export default function Hobbies() {
       ref={sectionRef}
       id="hobbies"
       aria-labelledby="hobbies-heading"
-      className="relative bg-paper text-ink py-16 sm:py-22 px-5 sm:px-8 border-t-2 border-ink"
+      className="relative bg-paper sketch-dot-grid text-ink py-10 md:py-12 px-5 sm:px-8 border-t-2 border-ink"
     >
       <div
         data-switching={isSwitching ? "true" : "false"}
         className="lang-swap-shell max-w-6xl mx-auto"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div className="space-y-2.5">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-forest">
-              <DoodleSparkle size={14} className="text-coral" />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cobalt">
+              <DoodleSparkle size={14} className="text-amber" />
               <span>{copy.eyebrow}</span>
             </div>
             <h2
               id="hobbies-heading"
-              className="font-display text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight leading-none"
+              className="font-display text-3xl sm:text-4xl uppercase tracking-tight leading-none"
             >
               {copy.headingPrefix}{" "}
-              <span className="text-coral">{copy.headingAccent}</span>
+              <span className="text-cobalt">{copy.headingAccent}</span>
             </h2>
           </div>
 
-          <div className="flex flex-col md:items-end gap-1">
-            <MarginNote rotate={1.5} tone="graphite" className="text-lg sm:text-xl">
+          <div className="flex flex-col md:items-end gap-0.5">
+            <MarginNote rotate={1} tone="graphite" className="text-base sm:text-lg">
               {copy.marginNote}
             </MarginNote>
             <MarginNote
               rotate={-1.5}
-              tone="coral"
+              tone="cobalt"
               className="hidden lg:inline-block text-base"
             >
               ✦ {dragHint}
@@ -334,48 +334,37 @@ export default function Hobbies() {
           </div>
         </div>
 
-        {/* Interest Pill Strip + Interactive Draggable Cards */}
-        <div className="flex flex-wrap gap-2.5 mb-8">
-          {hobbies.map((hobby) => (
-            <span
-              key={`pill-${hobby.id}`}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-paper text-ink border-2 border-ochre"
-            >
-              ✦ {t(hobby.title, locale)}
-            </span>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {hobbies.map((hobby) => (
-            <article
-              key={hobby.id}
-              onClick={(e) => {
-                if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                  triggerHobbyWiggle(e.currentTarget);
-                }
-              }}
-              className="hobby-card hobby-draggable select-none bg-stone/75 rounded-2xl ink-border ink-shadow-sm p-5 flex flex-col gap-3.5 transition-colors hover:bg-paper"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="w-14 h-14 rounded-full bg-ochre ink-border ink-shadow-sm flex items-center justify-center shrink-0">
-                  <HobbyDoodleIcon iconName={hobby.iconName} />
+        {/* Compact Draggable Doodle Sticker Badges */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          {hobbies.map((hobby, index) => {
+            const medallionBg = index % 2 === 0 ? "bg-amber" : "bg-cobalt-soft";
+            return (
+              <article
+                key={hobby.id}
+                onClick={(e) => {
+                  if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                    triggerHobbyWiggle(e.currentTarget);
+                  }
+                }}
+                className="hobby-card hobby-draggable select-none bg-white rounded-2xl ink-border ink-shadow-sm p-4 flex flex-col items-start gap-3 transition-colors hover:bg-stone/70"
+              >
+                <div className="flex items-center justify-between gap-2 w-full">
+                  <div
+                    className={`w-12 h-12 rounded-full ${medallionBg} ink-border flex items-center justify-center shrink-0`}
+                  >
+                    <HobbyDoodleIcon iconName={hobby.iconName} />
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-cobalt-soft text-cobalt border border-ink/20">
+                    {t(hobby.tag, locale)}
+                  </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide bg-paper border border-ochre text-ink">
-                  {t(hobby.tag, locale)}
-                </span>
-              </div>
 
-              <div className="space-y-1.5">
-                <h3 className="text-base font-extrabold text-ink leading-snug">
+                <h3 className="text-sm sm:text-base font-extrabold text-ink leading-snug">
                   {t(hobby.title, locale)}
                 </h3>
-                <p className="text-xs sm:text-sm text-graphite leading-relaxed">
-                  {t(hobby.description, locale)}
-                </p>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

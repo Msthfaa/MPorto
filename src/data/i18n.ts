@@ -238,12 +238,12 @@ export const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: "Background & Track Record",
       headingLine1: "Education &",
       headingLine2: "Experience",
-      sketchNote: "from vocational code to factory telemetry",
+      sketchNote: "vocational code to factory telemetry",
       educationHeading: "Education",
       organizationsHeading: "Organizations & Leadership",
       experienceEyebrow: "Industry Experience",
       experienceHeading: "Shipped in Production",
-      experienceNote: "2 internships · real shop-floor impact",
+      experienceNote: "2 internships · shop-floor impact",
       flagshipBadge: "Flagship",
       notePrefix: "Note:",
       workingTraitsLabel: "Working Traits",
@@ -259,7 +259,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Studio",
       headingAccent: "Toolkit",
       description:
-        "Grouped by how I ship work — from offline-capable factory services to interactive web interfaces. Select or hover any tile to inspect where it was used in production.",
+        "Select any tile to inspect where it shipped in production.",
       fieldNoteLabel: "field note",
       workflowLabel: "Libraries & Workflow",
     },
@@ -269,9 +269,9 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Shipped",
       headingAccent: "Projects",
       description:
-        "From offline-resilient industrial telemetry services running across 24/7 factory shifts to location-aware web apps, barcode library systems, and mobile UI prototypes.",
+        "Industrial telemetry, location-aware web apps, and mobile UI prototypes.",
       marginNote:
-        "Click any project to open its full engineering case study ↘",
+        "Open any project for the full case study ↘",
       flagshipBadge: "Flagship Industrial Spotlight",
       sanitizedBadge: "Sanitized Production Showcase",
       challengeLabel: "Factory Challenge",
@@ -280,7 +280,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       pipelineEyebrow: "Interactive System Pipeline",
       pipelineHeading: "Edge-to-Dashboard Data Flow",
       pipelineMarginNote:
-        "Select any stage below to inspect how zero-loss sync works ↘",
+        "Tap a stage to inspect zero-loss sync ↘",
       stagePrefix: "STAGE",
       moreBuildsHeading: "More Builds & Case Studies",
       showingLabel: "Showing",
@@ -334,7 +334,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Certificates &",
       headingAccent: "Achievements",
       marginNote:
-        "Curated high-signal credentials — click any row to inspect the scanned certificate.",
+        "Curated credentials — tap any row to inspect the scan.",
       filterAriaLabel: "Filter certificates by category",
       inspectButton: "Inspect Certificate",
       prevButton: "Prev",
@@ -352,7 +352,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Hobbies &",
       headingAccent: "Interests",
       marginNote:
-        "Small habits & side sparks that feed back into my engineering.",
+        "Side sparks outside the terminal.",
     },
     footer: {
       headingPrefix: "Let's build",
@@ -363,7 +363,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       downloadCv: "Download CV",
       formHeading: "Send a Quick Note",
       formSubheading:
-        "Validates locally and opens a pre-filled email draft to Tyo.",
+        "Validates locally and opens an email draft to Tyo.",
       nameLabel: "Your Name",
       namePlaceholder: "Alex Pratama",
       nameError: "Please share your name (at least 2 characters).",
@@ -431,12 +431,12 @@ export const uiCopy: Record<Locale, UiCopy> = {
       eyebrow: "Latar Belakang & Rekam Jejak",
       headingLine1: "Pendidikan &",
       headingLine2: "Pengalaman",
-      sketchNote: "dari kode kejuruan hingga telemetri pabrik",
+      sketchNote: "dari kode SMK hingga telemetri pabrik",
       educationHeading: "Pendidikan",
       organizationsHeading: "Organisasi & Kepemimpinan",
       experienceEyebrow: "Pengalaman Industri",
       experienceHeading: "Dirilis di Produksi",
-      experienceNote: "2 pengalaman magang · dampak nyata di lapangan",
+      experienceNote: "2 magang · dampak nyata di pabrik",
       flagshipBadge: "Unggulan",
       notePrefix: "Catatan:",
       workingTraitsLabel: "Karakter Kerja",
@@ -452,7 +452,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Perangkat",
       headingAccent: "Studio",
       description:
-        "Dikelompokkan berdasarkan cara saya membangun sistem — dari layanan pabrik tahan offline hingga antarmuka web interaktif. Pilih atau arahkan kursor ke ubin untuk melihat penggunaannya di proyek nyata.",
+        "Pilih ubin mana saja untuk melihat penggunaannya di produksi.",
       fieldNoteLabel: "catatan lapangan",
       workflowLabel: "Pustaka & Alur Kerja",
     },
@@ -462,9 +462,9 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Proyek",
       headingAccent: "Terwujud",
       description:
-        "Mulai dari layanan telemetri industri tahan gangguan jaringan di lantai pabrik 24/7 hingga aplikasi web berbasis lokasi, sistem perpustakaan barcode, dan prototipe UI seluler.",
+        "Telemetri industri, aplikasi web berbasis lokasi, dan prototipe UI seluler.",
       marginNote:
-        "Klik proyek mana saja untuk membuka studi kasus rekayasa lengkapnya ↘",
+        "Buka proyek untuk studi kasus lengkap ↘",
       flagshipBadge: "Sorotan Industri Unggulan",
       sanitizedBadge: "Tampilan Produksi Tersanitasi",
       challengeLabel: "Tantangan Pabrik",
@@ -473,7 +473,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       pipelineEyebrow: "Alur Sistem Interaktif",
       pipelineHeading: "Aliran Data Edge ke Dashboard",
       pipelineMarginNote:
-        "Pilih tahap di bawah untuk melihat cara kerja sinkronisasi tanpa kehilangan data ↘",
+        "Pilih tahap untuk melihat sinkronisasi data ↘",
       stagePrefix: "TAHAP",
       moreBuildsHeading: "Karya & Studi Kasus Lainnya",
       showingLabel: "Menampilkan",
@@ -527,7 +527,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Sertifikat &",
       headingAccent: "Pencapaian",
       marginNote:
-        "Kredensial pilihan bernilai tinggi — klik baris mana saja untuk melihat pratinjau sertifikat.",
+        "Kredensial pilihan — klik baris untuk melihat pratinjau.",
       filterAriaLabel: "Saring sertifikat berdasarkan kategori",
       inspectButton: "Lihat Sertifikat",
       prevButton: "Sebelumnya",
@@ -545,7 +545,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       headingPrefix: "Hobi &",
       headingAccent: "Minat",
       marginNote:
-        "Kebiasaan kecil dan inspirasi sampingan yang memperkaya cara saya berkarya.",
+        "Inspirasi sampingan di luar layar kode.",
     },
     footer: {
       headingPrefix: "Mari bangun",
@@ -556,7 +556,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       downloadCv: "Unduh CV",
       formHeading: "Kirim Pesan Singkat",
       formSubheading:
-        "Tervalidasi langsung di browser dan membuka draf email siap kirim ke Tyo.",
+        "Tervalidasi langsung dan membuka draf email ke Tyo.",
       nameLabel: "Nama Anda",
       namePlaceholder: "Alex Pratama",
       nameError: "Mohon isi nama Anda (minimal 2 karakter).",

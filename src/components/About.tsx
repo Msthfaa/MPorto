@@ -61,10 +61,8 @@ export default function About() {
 
   const githubSocial = profile.socials.find((s) => s.id === "github");
   const linkedinSocial = profile.socials.find((s) => s.id === "linkedin");
-  const paragraphs = t(profile.aboutParagraphs, locale);
   const languages = t(profile.languages, locale);
 
-  // Scroll choreography, SplitText headline & hover wiggle (reverted cleanly on locale change)
   useGSAP(
     () => {
       const root = sectionRef.current;
@@ -84,19 +82,19 @@ export default function About() {
           root
         );
 
-        // Scrubbed sheet rise over Hero seam
+        // Subtle sheet rise on scroll entry
         let sheetTween: gsap.core.Tween | null = null;
         if (sheetContentRef.current) {
           sheetTween = gsap.fromTo(
             sheetContentRef.current,
-            { y: 28 },
+            { y: 20 },
             {
               y: 0,
               ease: "none",
               scrollTrigger: {
                 trigger: root,
                 start: "top 95%",
-                end: "top 40%",
+                end: "top 45%",
                 scrub: 0.6,
                 invalidateOnRefresh: true,
               },
@@ -131,12 +129,12 @@ export default function About() {
         if (frameRef.current) {
           gsap.from(frameRef.current, {
             scale: 0.94,
-            y: 22,
-            duration: 0.72,
+            y: 18,
+            duration: 0.68,
             ease: SKETCH_EASE,
             scrollTrigger: {
               trigger: frameRef.current,
-              start: "top 82%",
+              start: "top 84%",
               once: true,
             },
           });
@@ -146,14 +144,14 @@ export default function About() {
         const tapes = [leftTapeRef.current, rightTapeRef.current].filter(Boolean);
         if (tapes.length > 0) {
           gsap.from(tapes, {
-            y: -16,
-            scale: 1.14,
-            duration: 0.52,
+            y: -14,
+            scale: 1.12,
+            duration: 0.48,
             stagger: 0.1,
             ease: SKETCH_EASE,
             scrollTrigger: {
               trigger: frameRef.current ?? root,
-              start: "top 80%",
+              start: "top 82%",
               once: true,
             },
           });
@@ -166,12 +164,12 @@ export default function About() {
             { drawSVG: "0%" },
             {
               drawSVG: "100%",
-              duration: 0.85,
+              duration: 0.82,
               stagger: 0.1,
               ease: "power2.out",
               scrollTrigger: {
                 trigger: root,
-                start: "top 75%",
+                start: "top 78%",
                 once: true,
               },
             }
@@ -182,14 +180,14 @@ export default function About() {
         if (pillsRef.current) {
           const pills = Array.from(pillsRef.current.children);
           gsap.from(pills, {
-            y: 12,
+            y: 10,
             scale: 0.9,
-            duration: 0.48,
+            duration: 0.44,
             stagger: 0.08,
             ease: SKETCH_EASE,
             scrollTrigger: {
               trigger: frameRef.current ?? pillsRef.current,
-              start: "top 78%",
+              start: "top 80%",
               once: true,
             },
           });
@@ -240,112 +238,86 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-20 -mt-6 sm:-mt-8 rounded-t-[2rem] sm:rounded-t-[2.75rem] bg-paper text-ink border-t-2 border-ink pt-20 sm:pt-24 pb-20 sm:pb-24"
+      className="relative z-20 bg-stone text-ink border-t-2 border-ink py-12 md:py-14"
     >
-      <div ref={sheetContentRef} className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left Column: Geometric Ochre + Forest Portrait Frame + Charcoal Contact Anchor */}
-          <div className="lg:col-span-5 max-w-md mx-auto lg:mx-0 w-full">
-            <div ref={frameRef} className="relative pt-4">
-              {/* Kraft Tape Strips pinning the portrait */}
-              <div ref={leftTapeRef} className="absolute top-0 left-6 z-30">
-                <DoodleTape variant="kraft" rotation={-7} />
+      <div ref={sheetContentRef} className="max-w-6xl mx-auto px-5 sm:px-8 pt-4 sm:pt-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Compact Cobalt + Amber Portrait Frame + Slim Contact Bar */}
+          <div className="lg:col-span-4 max-w-[310px] mx-auto lg:mx-0 w-full">
+            <div ref={frameRef} className="relative pt-3.5">
+              {/* Amber & Cobalt Masking Tape Strips */}
+              <div ref={leftTapeRef} className="absolute top-0 left-5 z-30">
+                <DoodleTape variant="amber" rotation={-6} />
               </div>
-              <div ref={rightTapeRef} className="absolute top-0.5 right-6 z-30">
-                <DoodleTape variant="ochre" rotation={6} />
+              <div ref={rightTapeRef} className="absolute top-0.5 right-5 z-30">
+                <DoodleTape variant="cobalt" rotation={5} />
               </div>
 
-              {/* Studio Forest geometric backing offset */}
+              {/* Cobalt backing offset */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-3 top-7 bottom-0 translate-x-2.5 translate-y-2.5 rounded-2xl bg-forest ink-border"
+                className="absolute inset-x-2.5 top-6 bottom-0 translate-x-2 translate-y-2 rounded-2xl bg-cobalt ink-border"
               />
 
-              {/* Primary Portrait + Contact Stack */}
-              <div className="relative z-10 rounded-2xl overflow-hidden ink-border ink-shadow bg-ochre">
-                {/* Marigold Framed Portrait */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-ochre">
+              {/* Primary Amber Portrait + Slim Obsidian Contact Bar */}
+              <div className="relative z-10 rounded-2xl overflow-hidden ink-border ink-shadow bg-amber">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-amber">
                   <div
                     aria-hidden="true"
-                    className="absolute top-6 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-paper/40"
+                    className="absolute top-5 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-paper/45"
                   />
 
                   <Image
                     src={profile.photoUrl}
                     alt={copy.photoAlt}
                     fill
-                    sizes="(max-width: 1024px) 90vw, 420px"
-                    className="object-cover object-[50%_26%] scale-[1.16] contrast-[1.03] saturate-[0.95]"
+                    sizes="(max-width: 1024px) 85vw, 310px"
+                    className="object-cover object-center contrast-[1.03] saturate-[0.95]"
                   />
 
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-obsidian/45 to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-obsidian/35 to-transparent"
                   />
                 </div>
 
-                {/* Overlapping Identity Pill Tags */}
+                {/* Compact Overlapping Identity Pill Tags */}
                 <div
                   ref={pillsRef}
                   data-switching={isSwitching ? "true" : "false"}
-                  className="lang-swap-shell relative z-20 -mt-5 px-4 flex flex-wrap gap-2"
+                  className="lang-swap-shell relative z-20 -mt-4 px-3.5 flex flex-wrap gap-2"
                 >
-                  <span className="about-wiggle inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper text-ink text-xs font-bold ink-border ink-shadow-sm">
-                    <MapPin className="w-3.5 h-3.5 text-coral" aria-hidden="true" />
+                  <span className="about-wiggle inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper text-ink text-[11px] font-bold ink-border ink-shadow-sm">
+                    <MapPin className="w-3 h-3 text-cobalt" aria-hidden="true" />
                     <span>{profile.shortLocation}</span>
                   </span>
-                  <span className="about-wiggle inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ochre text-ink text-xs font-bold ink-border ink-shadow-sm">
-                    <span className="text-forest" aria-hidden="true">
+                  <span className="about-wiggle inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-cobalt text-white text-[11px] font-bold ink-border ink-shadow-sm">
+                    <span className="text-amber" aria-hidden="true">
                       ✦
                     </span>
-                    <span>{t(profile.educationBadge, locale)}</span>
+                    <span>PENS</span>
                   </span>
                 </div>
 
-                {/* Charcoal Ink Contact Card flush underneath */}
-                <div
-                  data-switching={isSwitching ? "true" : "false"}
-                  className="lang-swap-shell bg-obsidian text-paper px-5 pt-4 pb-5 mt-3 border-t-2 border-ink space-y-2.5"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-hand text-xl text-ochre leading-none">
-                      {copy.directContact}
-                    </span>
-                    <span className="text-[11px] uppercase tracking-widest text-paper/65 font-semibold">
-                      {copy.openToWork}
-                    </span>
-                  </div>
-
-                  <p className="text-xs font-semibold text-paper/85">
-                    {profile.fullName}
-                  </p>
-
-                  <div className="space-y-1.5 text-sm">
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="inline-flex items-center gap-2 text-paper hover:text-ochre transition-colors break-all font-medium"
-                    >
-                      <Mail
-                        className="w-4 h-4 text-ochre shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{profile.email}</span>
-                    </a>
-                    <div className="flex items-center gap-2 text-paper/75 text-xs sm:text-sm">
-                      <MapPin
-                        className="w-4 h-4 text-coral shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{profile.shortLocation}</span>
-                    </div>
-                  </div>
+                {/* Slim 1-Row Jet Ink Contact Bar */}
+                <div className="bg-obsidian text-paper px-4 py-2.5 mt-2.5 border-t-2 border-ink flex items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm text-paper hover:text-amber transition-colors truncate font-medium"
+                  >
+                    <Mail
+                      className="w-3.5 h-3.5 text-amber shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{profile.email}</span>
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Greeting + Doodle Arrow + Bio + Tactile CTAs */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Right Column: Compact Essence-Only Bio */}
+          <div className="lg:col-span-8 space-y-4">
             {/* Handwritten Greeting + Arrow pointing to Portrait */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="about-arrow hidden sm:block text-ink">
@@ -353,14 +325,14 @@ export default function About() {
                   variant="curved"
                   flip
                   rotation={-12}
-                  tickColor="#D95D39"
-                  className="w-16 h-11"
+                  tickColor="#2563EB"
+                  className="w-14 h-9"
                 />
               </div>
 
               <span
                 data-switching={isSwitching ? "true" : "false"}
-                className="lang-swap-shell font-hand text-3xl sm:text-4xl font-bold text-coral leading-none"
+                className="lang-swap-shell font-hand text-3xl sm:text-4xl font-bold text-cobalt leading-none"
               >
                 {copy.greeting}
               </span>
@@ -369,77 +341,66 @@ export default function About() {
                 data-switching={isSwitching ? "true" : "false"}
                 className="lang-swap-shell inline-block"
               >
-                <MarginNote tone="graphite" rotate={-2} className="text-lg ml-1">
+                <MarginNote tone="cobalt" rotate={-1.5} className="text-base sm:text-lg font-semibold">
                   ({t(profile.sketchNotes.about, locale)})
                 </MarginNote>
               </div>
             </div>
 
-            {/* Section Headline (SplitText keyed by locale for safe React reconciliation) */}
+            {/* Section Headline (SplitText keyed by locale) */}
             <div
               data-switching={isSwitching ? "true" : "false"}
-              className="lang-swap-shell space-y-2"
+              className="lang-swap-shell space-y-1.5"
             >
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-forest">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cobalt">
                 <DoodleSparkle
-                  size={15}
+                  size={14}
                   variant="filled"
-                  className="text-ochre"
+                  className="text-amber"
                 />
                 <span>{copy.eyebrow}</span>
               </div>
               <h2
                 key={locale}
                 ref={headlineRef}
-                className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] leading-[0.96] tracking-tight text-ink uppercase"
+                className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[0.98] tracking-tight text-ink uppercase"
               >
                 {copy.headingPrefix}{" "}
-                <span className="text-forest">{copy.headingAccent}</span>
+                <span className="text-cobalt">{copy.headingAccent}</span>
               </h2>
             </div>
 
-            {/* Bio Paragraphs */}
-            <div
+            {/* Essence-Only 2-Sentence Bio */}
+            <p
               data-switching={isSwitching ? "true" : "false"}
-              className="lang-swap-shell space-y-4 text-graphite text-base sm:text-[1.0625rem] leading-relaxed max-w-prose"
+              className="lang-swap-shell text-graphite text-base sm:text-[1.0625rem] leading-relaxed max-w-2xl"
             >
-              {paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
+              {t(profile.shortBio, locale)}
+            </p>
 
-            {/* Availability & Languages Strip */}
+            {/* Compact 1-Row Availability & Languages Pill Strip */}
             <div
               data-switching={isSwitching ? "true" : "false"}
-              className="lang-swap-shell grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"
+              className="lang-swap-shell flex flex-wrap items-center gap-2 text-xs font-semibold"
             >
-              <div className="rounded-xl bg-stone/80 px-4 py-3 border border-ink/15">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-graphite">
-                  {copy.currentFocusLabel}
-                </p>
-                <p className="text-sm font-semibold text-ink mt-0.5">
-                  {t(profile.availability, locale)}
-                </p>
-              </div>
-              <div className="rounded-xl bg-stone/80 px-4 py-3 border border-ink/15">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-graphite">
-                  {copy.languagesLabel}
-                </p>
-                <p className="text-sm font-semibold text-ink mt-0.5">
-                  {languages.join(" · ")}
-                </p>
-              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-ink border border-ink/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-cobalt" aria-hidden="true" />
+                {t(profile.availability, locale)}
+              </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-graphite border border-ink/20">
+                {languages.join(" · ")}
+              </span>
             </div>
 
             {/* Tactile Action Buttons */}
             <div
               data-switching={isSwitching ? "true" : "false"}
-              className="lang-swap-shell flex flex-wrap items-center gap-3 pt-2"
+              className="lang-swap-shell flex flex-wrap items-center gap-3 pt-1"
             >
               <a
                 href={profile.cvUrl}
                 download={profile.cvDownloadName}
-                className="about-wiggle inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-ochre text-ink text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#181A17] active:translate-y-0 transition-all"
+                className="about-wiggle inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cobalt text-white text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111315] active:translate-y-0 transition-all"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>{copy.downloadCv}</span>
@@ -450,7 +411,7 @@ export default function About() {
                   href={githubSocial.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="about-wiggle inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-paper text-ink text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#181A17] active:translate-y-0 transition-all"
+                  className="about-wiggle inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-ink text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111315] active:translate-y-0 transition-all"
                 >
                   <GitHubMark />
                   <span>{t(githubSocial.label, locale)}</span>
@@ -463,11 +424,11 @@ export default function About() {
                   href={linkedinSocial.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="about-wiggle inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-forest text-paper text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#181A17] active:translate-y-0 transition-all"
+                  className="about-wiggle inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber text-ink text-sm font-bold ink-border ink-shadow-sm hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111315] active:translate-y-0 transition-all"
                 >
                   <LinkedInMark />
                   <span>{t(linkedinSocial.label, locale)}</span>
-                  <ArrowUpRight className="w-4 h-4 text-ochre" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-ink" aria-hidden="true" />
                 </a>
               )}
             </div>

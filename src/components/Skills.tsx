@@ -11,7 +11,6 @@ import {
 } from "@/data/skills";
 import {
   DoodleSparkle,
-  DoodleTape,
   DoodleUnderline,
   MarginNote,
   useLanguage,
@@ -52,7 +51,7 @@ export default function Skills() {
   const switchingAttr = isSwitching ? "true" : "false";
 
   const sectionRef = useRef<HTMLElement>(null);
-  const inspectorRef = useRef<HTMLDivElement>(null);
+  const noteStripRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const hasInteractedRef = useRef(false);
 
@@ -74,7 +73,16 @@ export default function Skills() {
     [allEntries, activeId]
   );
 
-  // Scroll-triggered header underline draw + staggered wave entrance across skill tiles
+  const engineeringEntries = useMemo(
+    () => [...(skillGroups[0]?.items ?? []), ...(skillGroups[2]?.items ?? [])],
+    []
+  );
+  const designMobileEntries = useMemo(
+    () => skillGroups[1]?.items ?? [],
+    []
+  );
+
+  // Scroll-triggered underline draw + staggered wave entrance across skill tiles
   useGSAP(
     () => {
       if (!sectionRef.current) return;
@@ -93,12 +101,12 @@ export default function Skills() {
             { drawSVG: "0%" },
             {
               drawSVG: "100%",
-              duration: 0.85,
+              duration: 0.8,
               stagger: 0.12,
               ease: SKETCH_EASE,
               scrollTrigger: {
                 trigger: sectionRef.current,
-                start: "top 82%",
+                start: "top 84%",
                 once: true,
               },
             }
@@ -112,17 +120,17 @@ export default function Skills() {
 
         if (tiles.length > 0) {
           gsap.from(tiles, {
-            y: 26,
-            scale: 0.86,
-            rotation: -3,
+            y: 22,
+            scale: 0.88,
+            rotation: -2.5,
             opacity: 0,
-            duration: 0.55,
-            stagger: { amount: 0.45, from: "start" },
+            duration: 0.5,
+            stagger: { amount: 0.4, from: "start" },
             ease: SKETCH_EASE,
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: ".skills-grid-root",
-              start: "top 84%",
+              start: "top 86%",
               once: true,
             },
           });
@@ -150,32 +158,14 @@ export default function Skills() {
     { scope: sectionRef }
   );
 
-  // Active tile DrawSVG underline + DOODLE_WIGGLE micro-jiggle + Inspector pop/tilt settle
+  // DOODLE_WIGGLE micro-jiggle + sleek inline sketch-note update on activeId change
   useGSAP(
     () => {
-      if (!sectionRef.current) return;
+      if (!sectionRef.current || !hasInteractedRef.current) return;
 
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const activeDraws = gsap.utils.toArray<SVGElement>(
-          ".skill-active-underline .draw-svg",
-          sectionRef.current
-        );
-        if (activeDraws.length > 0) {
-          gsap.fromTo(
-            activeDraws,
-            { drawSVG: "0%" },
-            {
-              drawSVG: "100%",
-              duration: 0.4,
-              ease: SKETCH_EASE,
-            }
-          );
-        }
-
-        if (!hasInteractedRef.current) return;
-
         const activeTile = tileRefs.current[activeId];
         if (activeTile) {
           gsap.fromTo(
@@ -183,7 +173,7 @@ export default function Skills() {
             { rotation: 2.2 },
             {
               rotation: 0,
-              duration: 0.45,
+              duration: 0.42,
               ease: DOODLE_WIGGLE,
               clearProps: "transform",
               overwrite: "auto",
@@ -191,30 +181,19 @@ export default function Skills() {
           );
         }
 
-        if (inspectorRef.current) {
+        if (noteStripRef.current) {
           gsap.fromTo(
-            inspectorRef.current,
-            { y: 8, rotation: -1.2, scale: 0.98 },
+            noteStripRef.current,
+            { y: 5, opacity: 0.6 },
             {
               y: 0,
-              rotation: 0,
-              scale: 1,
-              duration: 0.45,
+              opacity: 1,
+              duration: 0.35,
               ease: SKETCH_EASE,
-              clearProps: "transform",
+              clearProps: "transform,opacity",
               overwrite: "auto",
             }
           );
-        }
-      });
-
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        const activeDraws = gsap.utils.toArray<SVGElement>(
-          ".skill-active-underline .draw-svg",
-          sectionRef.current
-        );
-        if (activeDraws.length > 0 && DrawSVGPlugin) {
-          gsap.set(activeDraws, { drawSVG: "100%" });
         }
       });
 
@@ -228,187 +207,189 @@ export default function Skills() {
     setActiveId(id);
   };
 
+  const renderTile = (skill: SkillItem) => {
+    const isActive = skill.id === activeSelection?.item.id;
+    const monogram = SKILL_BADGE_MAP[skill.id] ?? "JS";
+
+    return (
+      <button
+        key={skill.id}
+        ref={(el) => {
+          tileRefs.current[skill.id] = el;
+        }}
+        type="button"
+        aria-pressed={isActive}
+        onClick={() => handleSelectSkill(skill.id)}
+        onMouseEnter={() => handleSelectSkill(skill.id)}
+        onFocus={() => handleSelectSkill(skill.id)}
+        className={`skill-tile group relative text-left rounded-xl px-3 py-2.5 ink-border transition-[background-color,box-shadow,color] duration-200 cursor-pointer ${
+          isActive
+            ? "bg-cobalt text-white ink-shadow-sm"
+            : "bg-white text-ink hover:bg-cobalt-soft/50"
+        }`}
+      >
+        <div className="flex items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ink-border font-display text-sm tracking-wide transition-colors duration-200 ${
+              isActive
+                ? "bg-amber text-ink"
+                : "bg-stone text-ink group-hover:bg-amber"
+            }`}
+          >
+            {monogram}
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="font-bold text-xs sm:text-sm leading-tight truncate">
+                {t(skill.name, locale)}
+              </span>
+              {isActive && (
+                <Sparkles
+                  className="w-3.5 h-3.5 text-amber shrink-0"
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+            <p
+              className={`text-[11px] font-mono mt-0.5 truncate ${
+                isActive ? "text-white/85" : "text-graphite"
+              }`}
+            >
+              {t(skill.contextTag, locale)}
+            </p>
+          </div>
+        </div>
+      </button>
+    );
+  };
+
   return (
     <section
       id="skills"
       ref={sectionRef}
       aria-labelledby="skills-heading"
-      className="relative bg-stone text-ink py-20 md:py-28 px-6 border-t-2 border-ink"
+      className="relative bg-stone text-ink py-12 md:py-14 px-6 border-t-2 border-ink"
     >
       <div
         className="max-w-6xl mx-auto lang-swap-shell"
         data-switching={switchingAttr}
       >
-        {/* Section Header + Interactive Sketch Note Inspector */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-graphite mb-2">
+        {/* Compact Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-cobalt font-semibold mb-1.5">
               {copy.eyebrow}
             </p>
             <h2
               id="skills-heading"
-              className="font-display text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-ink leading-[0.95]"
+              className="font-display text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-ink leading-[0.95]"
             >
               {copy.headingPrefix}{" "}
               <span className="relative inline-block">
                 {copy.headingAccent}
-                <span className="skills-header-draw block text-coral -mt-1">
+                <span className="skills-header-draw block text-cobalt -mt-1">
                   <DoodleUnderline variant="double" strokeWidth={2.4} />
                 </span>
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-graphite max-w-xl mt-4 leading-relaxed">
-              {copy.description}
-            </p>
           </div>
 
-          {/* Interactive Sketch Note Inspector Card */}
-          <div className="lg:col-span-6">
-            {activeSelection && (
-              <div
-                ref={inspectorRef}
-                aria-live="polite"
-                className="relative bg-paper rounded-2xl ink-border ink-shadow p-5 sm:p-6 will-change-transform"
-              >
-                <DoodleTape
-                  variant="ochre"
-                  rotation={3}
-                  className="absolute -top-3 right-6"
-                />
-
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-ochre text-ink ink-border text-xs font-mono font-bold">
-                      {SKILL_BADGE_MAP[activeSelection.item.id] ?? "TX"}
-                    </span>
-                    <span className="text-xs font-mono uppercase tracking-wider text-graphite">
-                      {t(activeSelection.group.title, locale)}
-                    </span>
-                  </div>
-
-                  <MarginNote tone="coral" rotate={-1.5} className="text-base">
-                    {copy.fieldNoteLabel}
-                  </MarginNote>
-                </div>
-
-                <h3 className="text-lg sm:text-xl font-extrabold text-ink">
-                  {t(activeSelection.item.name, locale)}
-                </h3>
-                <p className="text-xs font-mono text-forest font-semibold mt-0.5">
-                  {t(activeSelection.item.contextTag, locale)}
-                </p>
-
-                <p className="text-sm text-ink/90 mt-3 leading-relaxed">
-                  {t(activeSelection.item.sketchNote, locale)}
-                </p>
-              </div>
-            )}
-          </div>
+          <p className="text-xs sm:text-sm text-graphite max-w-md leading-relaxed">
+            {copy.description}
+          </p>
         </div>
 
-        {/* Unified Ochre & Ink Skill Groups */}
-        <div className="skills-grid-root space-y-10">
-          {skillGroups.map((group) => (
-            <div key={group.id} className="space-y-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 pb-2.5">
-                <div className="flex items-center gap-2.5">
+        {/* Sleek 1-Line Inline Sketch Note Strip */}
+        {activeSelection && (
+          <div
+            ref={noteStripRef}
+            aria-live="polite"
+            className="mb-6 flex flex-wrap items-center gap-2.5 rounded-xl bg-white px-4 py-2.5 ink-border ink-shadow-sm"
+          >
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-amber text-ink border border-ink text-[11px] font-mono font-bold">
+              {SKILL_BADGE_MAP[activeSelection.item.id] ?? "TX"}
+            </span>
+            <span className="text-xs sm:text-sm font-extrabold text-ink shrink-0">
+              {t(activeSelection.item.name, locale)}
+            </span>
+            <span aria-hidden="true" className="text-graphite hidden sm:inline">
+              —
+            </span>
+            <p className="text-xs sm:text-sm text-graphite flex-1 min-w-[200px]">
+              {t(activeSelection.item.sketchNote, locale)}
+            </p>
+            <MarginNote tone="cobalt" rotate={-1} className="text-base shrink-0">
+              {copy.fieldNoteLabel}
+            </MarginNote>
+          </div>
+        )}
+
+        {/* Compact 2-Column Bento */}
+        <div className="skills-grid-root grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Column 1: Core Engineering & Systems */}
+          <div className="lg:col-span-7 bg-paper rounded-2xl ink-border ink-shadow-sm p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-ink/15">
+                <div className="flex items-center gap-2">
                   <DoodleSparkle
-                    size={16}
+                    size={15}
                     variant="filled"
-                    className="text-coral"
+                    className="text-cobalt"
                   />
-                  <h3 className="text-lg sm:text-xl font-extrabold text-ink">
-                    {t(group.title, locale)}
+                  <h3 className="text-sm sm:text-base font-extrabold text-ink">
+                    {t(skillGroups[0].title, locale)}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-graphite">
-                  {t(group.subtitle, locale)}
-                </p>
+                <span className="text-[11px] font-mono text-graphite hidden sm:inline">
+                  {t(skillGroups[0].subtitle, locale)}
+                </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {group.items.map((skill) => {
-                  const isActive = skill.id === activeSelection?.item.id;
-                  const monogram = SKILL_BADGE_MAP[skill.id] ?? "JS";
-
-                  return (
-                    <button
-                      key={skill.id}
-                      ref={(el) => {
-                        tileRefs.current[skill.id] = el;
-                      }}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => handleSelectSkill(skill.id)}
-                      onMouseEnter={() => handleSelectSkill(skill.id)}
-                      onFocus={() => handleSelectSkill(skill.id)}
-                      className={`skill-tile group relative text-left rounded-2xl p-4 ink-border transition-[background-color,box-shadow] duration-200 cursor-pointer ${
-                        isActive
-                          ? "bg-ochre ink-shadow -translate-y-0.5"
-                          : "bg-paper ink-shadow-sm hover:bg-ochre/45 hover:-translate-y-0.5"
-                      }`}
-                    >
-                      <div className="flex items-start gap-3.5">
-                        {/* Unified Ochre / Ink Rounded-Square Monogram Tile (Ref 3) */}
-                        <span
-                          aria-hidden="true"
-                          className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ink-border font-display text-lg tracking-wide transition-colors duration-200 ${
-                            isActive
-                              ? "bg-obsidian text-ochre"
-                              : "bg-ochre text-ink group-hover:bg-obsidian group-hover:text-ochre"
-                          }`}
-                        >
-                          {monogram}
-                        </span>
-
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-sm sm:text-base text-ink leading-snug">
-                              {t(skill.name, locale)}
-                            </span>
-                            {isActive && (
-                              <Sparkles
-                                className="w-4 h-4 text-ink shrink-0"
-                                aria-hidden="true"
-                              />
-                            )}
-                          </div>
-                          <p className="text-xs font-mono text-ink/75 mt-1 truncate">
-                            {t(skill.contextTag, locale)}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Animated Sketch Bracket / Underline on Active Tile */}
-                      {isActive && (
-                        <div className="skill-active-underline mt-2.5 text-ink">
-                          <DoodleUnderline variant="swoosh" strokeWidth={2} />
-                        </div>
-                      )}
-                    </button>
-                  );
-                })}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {engineeringEntries.map(renderTile)}
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* Daily Workflow Tools Strip */}
-        <div className="mt-12 pt-8 border-t-2 border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-graphite shrink-0">
-            <Wrench className="w-4 h-4 text-coral" aria-hidden="true" />
-            <span>{copy.workflowLabel}</span>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {workflowTools.map((tool) => (
-              <span
-                key={tool}
-                className="px-3 py-1.5 rounded-full bg-paper text-ink text-xs font-mono font-medium border border-ochre ring-1 ring-ink/15"
-              >
-                {tool}
-              </span>
-            ))}
+          {/* Column 2: UI/UX, Mobile & Workflow Tools */}
+          <div className="lg:col-span-5 bg-paper rounded-2xl ink-border ink-shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div className="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-ink/15">
+                <div className="flex items-center gap-2">
+                  <DoodleSparkle
+                    size={15}
+                    variant="filled"
+                    className="text-amber"
+                  />
+                  <h3 className="text-sm sm:text-base font-extrabold text-ink">
+                    {t(skillGroups[1].title, locale)}
+                  </h3>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {designMobileEntries.map(renderTile)}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-ink/15">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-graphite mb-2">
+                <Wrench className="w-3.5 h-3.5 text-cobalt" aria-hidden="true" />
+                <span>{copy.workflowLabel}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {workflowTools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="px-2.5 py-1 rounded-full bg-white text-ink text-[11px] font-mono font-medium border border-ink/25"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

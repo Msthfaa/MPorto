@@ -248,43 +248,43 @@ export default function Footer() {
       ref={footerRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative bg-obsidian text-paper pt-20 sm:pt-28 pb-12 px-5 sm:px-8 border-t-2 border-ink"
+      className="relative bg-obsidian text-paper py-12 md:py-14 px-5 sm:px-8 border-t-2 border-ink"
     >
       <div
         data-switching={isSwitching ? "true" : "false"}
         className="lang-swap-shell max-w-6xl mx-auto"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 space-y-7">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-forest text-paper border border-paper/20 text-xs font-bold uppercase tracking-[0.15em]">
-              <span className="w-2 h-2 rounded-full bg-ochre" aria-hidden="true" />
+          <div className="lg:col-span-6 space-y-6">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cobalt/20 text-paper border border-cobalt/60 text-xs font-bold uppercase tracking-[0.14em]">
+              <span className="w-2 h-2 rounded-full bg-amber" aria-hidden="true" />
               <span>{t(profile.availability, locale)}</span>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div className="inline-block max-w-full">
                 <h2
                   ref={headingRef}
                   key={locale}
                   id="contact-heading"
-                  className="font-display text-5xl sm:text-6xl md:text-7xl uppercase tracking-tight leading-[0.94]"
+                  className="font-display text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight leading-[0.94]"
                 >
                   {copy.headingPrefix}{" "}
-                  <span className="text-ochre">{copy.headingAccent}</span>
+                  <span className="text-amber">{copy.headingAccent}</span>
                 </h2>
-                <span className="footer-underline block mt-1 max-w-[260px] sm:max-w-[320px] text-coral">
+                <span className="footer-underline block mt-1 max-w-[240px] sm:max-w-[290px] text-cobalt">
                   <DoodleUnderline variant="double" strokeWidth={2.5} />
                 </span>
               </div>
 
-              <MarginNote rotate={-1.5} tone="paper" className="block text-xl pt-1 text-paper/80">
+              <MarginNote rotate={-1.5} tone="paper" className="block text-lg pt-0.5 text-paper/80">
                 {t(profile.sketchNotes.contact, locale)}
               </MarginNote>
             </div>
 
             {/* One-Click Copy Email */}
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-paper/60">
                 {copy.directEmailLabel}
               </p>
@@ -293,14 +293,14 @@ export default function Footer() {
                   ref={copyBtnRef}
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-paper text-ink font-bold text-sm sm:text-base ink-border shadow-[3px_3px_0_#F2B134] hover:bg-ochre transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-paper text-ink font-bold text-sm ink-border shadow-[3px_3px_0_#2563EB] hover:bg-amber transition-colors cursor-pointer"
                 >
-                  <Mail className="w-4 h-4 text-coral shrink-0" />
+                  <Mail className="w-4 h-4 text-cobalt shrink-0" />
                   <span>{profile.email}</span>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone text-ink text-xs font-bold border border-ink/20">
                     {copiedEmail ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-forest" />
+                        <Check className="w-3.5 h-3.5 text-cobalt" />
                         <span>{copy.copied}</span>
                       </>
                     ) : (
@@ -318,13 +318,13 @@ export default function Footer() {
             </div>
 
             {/* Socials, CV & Location */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5">
               {githubLink && (
                 <a
                   href={githubLink.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-ochre hover:text-ink text-paper text-sm font-semibold border border-paper/20 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper/10 hover:bg-cobalt hover:text-white text-paper text-sm font-semibold border border-paper/20 transition-colors"
                 >
                   <GithubMark />
                   <span>{t(githubLink.label, locale)}</span>
@@ -336,7 +336,7 @@ export default function Footer() {
                   href={linkedinLink.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-ochre hover:text-ink text-paper text-sm font-semibold border border-paper/20 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-paper/10 hover:bg-cobalt hover:text-white text-paper text-sm font-semibold border border-paper/20 transition-colors"
                 >
                   <LinkedinMark />
                   <span>{t(linkedinLink.label, locale)}</span>
@@ -346,40 +346,40 @@ export default function Footer() {
               <a
                 href={profile.cvUrl}
                 download={profile.cvDownloadName}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ochre hover:bg-paper text-ink text-sm font-bold ink-border transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber hover:bg-cobalt hover:text-white text-ink text-sm font-bold ink-border transition-colors"
               >
                 <Download className="w-4 h-4" />
                 <span>{copy.downloadCv}</span>
               </a>
             </div>
 
-            <div className="inline-flex items-center gap-2 text-sm text-paper/70 pt-1">
-              <MapPin className="w-4 h-4 text-ochre shrink-0" />
+            <div className="inline-flex items-center gap-2 text-sm text-paper/70">
+              <MapPin className="w-4 h-4 text-amber shrink-0" />
               <span>{profile.location}</span>
             </div>
           </div>
 
           {/* Right Smart Mailto Contact Card */}
           <div className="lg:col-span-6">
-            <div className="bg-paper text-ink rounded-2xl ink-border shadow-[6px_6px_0_#F2B134] p-6 sm:p-8">
-              <div className="flex items-center justify-between gap-3 mb-5">
+            <div className="bg-paper text-ink rounded-2xl ink-border shadow-[6px_6px_0_#2563EB] p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3 mb-4">
                 <div>
-                  <h3 className="text-xl font-extrabold text-ink">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-ink">
                     {copy.formHeading}
                   </h3>
-                  <p className="text-sm text-graphite">
+                  <p className="text-xs sm:text-sm text-graphite">
                     {copy.formSubheading}
                   </p>
                 </div>
-                <DoodleSparkle size={22} className="text-coral shrink-0" />
+                <DoodleSparkle size={20} className="text-cobalt shrink-0" />
               </div>
 
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-ink mb-1"
                     >
                       {copy.nameLabel}
                     </label>
@@ -394,10 +394,10 @@ export default function Footer() {
                       }}
                       placeholder={copy.namePlaceholder}
                       aria-invalid={Boolean(errors.name)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-stone/70 text-ink text-sm font-medium ink-border placeholder:text-graphite/65"
+                      className="w-full px-3.5 py-2 rounded-xl bg-stone/70 text-ink text-sm font-medium ink-border placeholder:text-graphite/65"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs font-semibold text-coral">
+                      <p className="mt-1 text-xs font-semibold text-cobalt">
                         {copy.nameError}
                       </p>
                     )}
@@ -406,7 +406,7 @@ export default function Footer() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5"
+                      className="block text-xs font-bold uppercase tracking-wider text-ink mb-1"
                     >
                       {copy.emailLabel}
                     </label>
@@ -421,10 +421,10 @@ export default function Footer() {
                       }}
                       placeholder={copy.emailPlaceholder}
                       aria-invalid={Boolean(errors.email)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-stone/70 text-ink text-sm font-medium ink-border placeholder:text-graphite/65"
+                      className="w-full px-3.5 py-2 rounded-xl bg-stone/70 text-ink text-sm font-medium ink-border placeholder:text-graphite/65"
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs font-semibold text-coral">
+                      <p className="mt-1 text-xs font-semibold text-cobalt">
                         {copy.emailError}
                       </p>
                     )}
@@ -434,14 +434,14 @@ export default function Footer() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5"
+                    className="block text-xs font-bold uppercase tracking-wider text-ink mb-1"
                   >
                     {copy.messageLabel}
                   </label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={4}
+                    rows={3}
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
@@ -449,10 +449,10 @@ export default function Footer() {
                     }}
                     placeholder={copy.messagePlaceholder}
                     aria-invalid={Boolean(errors.message)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-stone/70 text-ink text-sm font-medium ink-border resize-none placeholder:text-graphite/65"
+                    className="w-full px-3.5 py-2 rounded-xl bg-stone/70 text-ink text-sm font-medium ink-border resize-none placeholder:text-graphite/65"
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs font-semibold text-coral">
+                    <p className="mt-1 text-xs font-semibold text-cobalt">
                       {copy.messageError}
                     </p>
                   )}
@@ -460,7 +460,7 @@ export default function Footer() {
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ochre hover:bg-coral hover:text-paper text-ink text-sm font-extrabold ink-border ink-shadow-sm transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-amber hover:text-ink text-white text-sm font-extrabold ink-border ink-shadow-sm transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>{copy.submitButton}</span>
@@ -470,7 +470,7 @@ export default function Footer() {
               {composedMailto && (
                 <div
                   role="status"
-                  className="mt-4 p-3.5 rounded-xl bg-stone ink-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                  className="mt-3.5 p-3 rounded-xl bg-stone ink-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                 >
                   <span className="font-semibold text-ink">
                     {copy.draftReady}
@@ -478,7 +478,7 @@ export default function Footer() {
                   <div className="flex items-center gap-2 shrink-0">
                     <a
                       href={composedMailto}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-ochre text-ink font-bold ink-border"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber text-ink font-bold ink-border"
                     >
                       <span>{copy.openMail}</span>
                       <ExternalLink className="w-3 h-3" />
@@ -490,7 +490,7 @@ export default function Footer() {
                     >
                       {copiedDraft ? (
                         <>
-                          <Check className="w-3 h-3 text-forest" />
+                          <Check className="w-3 h-3 text-cobalt" />
                           <span>{copy.copiedShort}</span>
                         </>
                       ) : (
@@ -508,14 +508,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="mt-16 pt-6 border-t border-paper/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-paper/65">
+        <div className="mt-10 pt-5 border-t border-paper/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-paper/65">
           <p className="font-medium">{copy.copyright}</p>
 
           <div className="flex items-center gap-4">
             <span>{copy.studioFooterNote}</span>
             <a
               href="#top"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest hover:bg-ochre hover:text-ink text-paper text-xs font-bold border border-paper/20 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-paper/10 hover:bg-amber hover:text-ink text-paper text-xs font-bold border border-paper/20 transition-colors"
             >
               <span>{copy.backToTop}</span>
               <ArrowUp className="w-3.5 h-3.5" />

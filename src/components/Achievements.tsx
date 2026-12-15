@@ -29,9 +29,9 @@ import {
 } from "@/lib/gsap";
 
 const CATEGORY_BADGE_CLASS: Record<Certificate["category"], string> = {
-  Competitions: "bg-ochre text-ink",
-  "Leadership & Org": "bg-forest text-paper",
-  "Technical & AI": "bg-coral text-paper",
+  Competitions: "bg-amber text-ink",
+  "Leadership & Org": "bg-cobalt text-white",
+  "Technical & AI": "bg-cobalt-soft text-cobalt",
 };
 
 export default function Achievements() {
@@ -43,6 +43,7 @@ export default function Achievements() {
 
   const { locale, isSwitching } = useLanguage();
   const copy = uiCopy[locale].achievements;
+  const previewLabel = locale === "id" ? "Pratinjau" : "Preview";
 
   const [activeCategory, setActiveCategory] = useState<CertificateCategory>("All");
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
@@ -114,13 +115,13 @@ export default function Achievements() {
             onEnter: (els) =>
               gsap.fromTo(
                 els,
-                { opacity: 0, y: 16 },
+                { opacity: 0, y: 14 },
                 { opacity: 1, y: 0, duration: 0.35, ease: SKETCH_EASE }
               ),
             onLeave: (els) =>
               gsap.to(els, {
                 opacity: 0,
-                y: -10,
+                y: -8,
                 duration: 0.2,
                 ease: "power2.in",
               }),
@@ -230,34 +231,34 @@ export default function Achievements() {
       ref={sectionRef}
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="relative bg-stone text-ink py-20 sm:py-28 px-5 sm:px-8 border-t-2 border-ink"
+      className="relative bg-stone text-ink py-12 md:py-14 px-5 sm:px-8 border-t-2 border-ink"
     >
       <div
         data-switching={isSwitching ? "true" : "false"}
         className="lang-swap-shell max-w-6xl mx-auto"
       >
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-          <div className="space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
+          <div className="space-y-2.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper ink-border ink-shadow-sm text-xs font-bold uppercase tracking-[0.16em]">
-              <DoodleSparkle size={14} className="text-coral" />
+              <DoodleSparkle size={14} className="text-cobalt" />
               <span>{copy.eyebrow}</span>
             </div>
 
-            <div className="relative">
+            <div>
               <h2
                 ref={headingRef}
                 key={locale}
                 id="achievements-heading"
-                className="font-display text-4xl sm:text-5xl md:text-6xl tracking-tight uppercase leading-[0.95]"
+                className="font-display text-3xl sm:text-4xl md:text-5xl tracking-tight uppercase leading-[0.95]"
               >
                 {copy.headingPrefix}{" "}
-                <span className="text-forest">{copy.headingAccent}</span>
+                <span className="text-cobalt">{copy.headingAccent}</span>
               </h2>
               <MarginNote
-                rotate={-2}
+                rotate={-1.5}
                 tone="graphite"
-                className="block mt-2 text-lg sm:text-xl"
+                className="block mt-1.5 text-base sm:text-lg"
               >
                 {copy.marginNote}
               </MarginNote>
@@ -268,7 +269,7 @@ export default function Achievements() {
           <div
             role="group"
             aria-label={copy.filterAriaLabel}
-            className="flex flex-wrap gap-2.5"
+            className="flex flex-wrap gap-2"
           >
             {certificateCategories.map((category) => {
               const isActive = activeCategory === category;
@@ -278,10 +279,10 @@ export default function Achievements() {
                   type="button"
                   onClick={() => handleSelectCategory(category)}
                   aria-pressed={isActive}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold ink-border transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold ink-border transition-all cursor-pointer ${
                     isActive
-                      ? "bg-ochre text-ink ink-shadow-sm -translate-y-0.5"
-                      : "bg-paper text-ink hover:bg-ochre/25"
+                      ? "bg-cobalt text-white ink-shadow-sm -translate-y-0.5"
+                      : "bg-paper text-ink hover:bg-cobalt-soft"
                   }`}
                 >
                   {copy.categories[category]}
@@ -291,29 +292,25 @@ export default function Achievements() {
           </div>
         </div>
 
-        {/* Annotated Ledger Rows */}
-        <div className="bg-paper/80 rounded-2xl ink-border ink-shadow p-5 sm:p-8">
-          <div className="ledger-divider mb-2 text-ink/70">
+        {/* Compact 2x2 Credential Ledger */}
+        <div className="bg-paper rounded-2xl ink-border ink-shadow p-4 sm:p-6">
+          <div className="ledger-divider mb-4 text-ink/45">
             <DoodleDivider withCenterSparkle />
           </div>
 
-          <ul className="divide-y-0" aria-live="polite">
+          <ul
+            aria-live="polite"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
             {filteredCerts.map((cert, index) => (
               <li
                 key={cert.id}
                 data-flip-id={cert.id}
-                className="cert-flip-row group"
+                className="cert-flip-row group rounded-xl bg-white/85 ink-border p-4 sm:p-5 flex flex-col justify-between gap-3.5 hover:bg-cobalt-soft/30 transition-colors"
               >
-                <div className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start md:items-center">
-                  {/* Index & Date */}
-                  <div className="md:col-span-3 flex flex-wrap md:flex-col items-center md:items-start gap-2.5">
-                    <span className="font-display text-2xl text-ink/35 tabular-nums leading-none">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-graphite tabular-nums">
-                        {t(cert.dateLabel, locale)}
-                      </span>
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ink-border ${
                           CATEGORY_BADGE_CLASS[cert.category]
@@ -321,52 +318,41 @@ export default function Achievements() {
                       >
                         {copy.categories[cert.category]}
                       </span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-graphite tabular-nums">
+                        {t(cert.dateLabel, locale)}
+                      </span>
                     </div>
+                    <span className="font-display text-lg text-ink/30 tabular-nums leading-none">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
 
-                  {/* Title, Issuer & Highlight */}
-                  <div className="md:col-span-6 space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-forest transition-colors">
-                      {t(cert.title, locale)}
-                    </h3>
-                    <p className="text-sm font-semibold text-graphite">
-                      {t(cert.role, locale)} ·{" "}
-                      <span className="text-ink">{cert.issuer}</span>
-                    </p>
-                    <p className="text-sm text-graphite leading-relaxed">
-                      {t(cert.highlight, locale)}
-                    </p>
-                    {cert.sketchNote && (
-                      <MarginNote
-                        rotate={-1}
-                        tone="coral"
-                        className="text-base pt-0.5"
-                      >
-                        ↳ {t(cert.sketchNote, locale)}
-                      </MarginNote>
-                    )}
-                  </div>
-
-                  {/* Inspect Trigger */}
-                  <div className="md:col-span-3 flex md:justify-end">
-                    <button
-                      type="button"
-                      onClick={(e) => handleOpenCert(cert, e.currentTarget)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-paper hover:bg-ochre text-ink text-sm font-bold ink-border ink-shadow-sm transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-                    >
-                      <Award className="w-4 h-4 text-coral shrink-0" />
-                      <span>{copy.inspectButton}</span>
-                      <ArrowUpRight className="w-4 h-4 shrink-0" />
-                    </button>
-                  </div>
+                  <h3 className="text-base sm:text-lg font-extrabold text-ink leading-snug group-hover:text-cobalt transition-colors">
+                    {t(cert.title, locale)}
+                  </h3>
+                  <p className="text-xs sm:text-sm font-medium text-graphite">
+                    {cert.issuer}
+                  </p>
                 </div>
 
-                <div className="ledger-divider text-ink/60">
-                  <DoodleDivider />
+                <div className="flex items-center justify-end pt-1">
+                  <button
+                    type="button"
+                    onClick={(e) => handleOpenCert(cert, e.currentTarget)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-paper hover:bg-amber text-ink text-xs font-bold ink-border ink-shadow-sm transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                  >
+                    <Award className="w-3.5 h-3.5 text-cobalt shrink-0" />
+                    <span>{previewLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                  </button>
                 </div>
               </li>
             ))}
           </ul>
+
+          <div className="ledger-divider mt-4 text-ink/40">
+            <DoodleDivider />
+          </div>
         </div>
       </div>
 
@@ -382,15 +368,15 @@ export default function Achievements() {
           }}
         >
           <div className="relative w-full max-w-3xl bg-paper text-ink rounded-2xl ink-border ink-shadow p-5 sm:p-7 max-h-[92vh] overflow-y-auto">
-            {/* Kraft tape accents */}
+            {/* Tape accents */}
             <DoodleTape
               rotation={-6}
-              variant="kraft"
+              variant="cobalt"
               className="hidden sm:block absolute -top-3 left-6"
             />
             <DoodleTape
               rotation={5}
-              variant="ochre"
+              variant="amber"
               className="hidden sm:block absolute -top-3 right-14"
             />
 
@@ -425,7 +411,7 @@ export default function Achievements() {
                 type="button"
                 onClick={() => setSelectedCert(null)}
                 aria-label={copy.closeModalAria}
-                className="w-10 h-10 rounded-xl bg-stone hover:bg-coral hover:text-paper text-ink flex items-center justify-center ink-border ink-shadow-sm transition-colors shrink-0 cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-stone hover:bg-cobalt hover:text-white text-ink flex items-center justify-center ink-border ink-shadow-sm transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -453,7 +439,7 @@ export default function Achievements() {
                   type="button"
                   onClick={() => handleStepModal(-1)}
                   aria-label={copy.prevButton}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-stone hover:bg-ochre text-ink text-xs font-bold ink-border cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-stone hover:bg-amber text-ink text-xs font-bold ink-border cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>{copy.prevButton}</span>
@@ -462,7 +448,7 @@ export default function Achievements() {
                   type="button"
                   onClick={() => handleStepModal(1)}
                   aria-label={copy.nextButton}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-stone hover:bg-ochre text-ink text-xs font-bold ink-border cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-stone hover:bg-amber text-ink text-xs font-bold ink-border cursor-pointer"
                 >
                   <span>{copy.nextButton}</span>
                   <ChevronRight className="w-4 h-4" />
